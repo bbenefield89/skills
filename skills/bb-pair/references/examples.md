@@ -1,6 +1,6 @@
 # Examples
 
-Most of these use a ticket named "Prevent a Drop while the claw is above the prize chute" in a Godot game. The pair about defending your own idea comes from a Cebuano language-learning app. The bad turns and the reaction to the user's ideas come from real runs. The code walk and the check-in were written to show the shape, so their code names are illustrative.
+Most of these use a ticket named "Prevent a Drop while the claw is above the prize chute" in a Godot game. The pair about defending your own idea comes from a Cebuano language-learning app. The bad turns and the reaction to the user's ideas come from real runs. The code walk and the check-in were written to show the shape, so their code names are illustrative. All of them leave out the status line that starts each reply.
 
 ## Bad: a form instead of a conversation
 
