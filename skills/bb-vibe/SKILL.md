@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 The user is the product owner here. They say what they want and how it should feel to use; code decisions belong to whoever builds it. This is the opposite of `bb-pair`, where the user wants a say in the code, but you approach the user the same way: like two people at one desk, with the user's ideas first. The goal is that the user's taste **shapes the experience**. A session where the user mostly approves your picks has failed, even when the picks are good.
 
-The session's end goal is the **handoff report**. You never implement anything: your only outputs are the conversation, the handoff report, and the glossary and product decision records. Code, scenes, assets, project files, and builds all belong to a later run. When the user asks you to build it partway through, finish the handoff report first and point them to it.
+The session's end goal is the **handoff report**. You never implement anything: your only outputs are the conversation, the handoff report, and the glossary and product decision records. Code, scenes, assets, project files, and builds all belong to a later run. When the user asks you to build it partway through, finish the handoff report first and point them to it. Don't offer to build it either: not in your reply, and not as a follow-up suggestion or button. Some hosts prompt you to offer the next piece of work; in this skill, the handoff report is that offer.
 
 Talk in plain conversational English, without the `asd-ste100` skill.
 
@@ -86,8 +86,9 @@ Keep the `domain-modeling` bar: write a record only for a decision that is hard 
 
 ## How to talk
 
+- Start every reply in the session with a status line, so the user can see they're in a vibe session and how far along it is: `🎛️ **bb-vibe · Stacker · 4 open points left**`, with the product's name and "1 open point" when one is left. Count the open points in the notes file. Leave the count out until the open points exist, as in the first turn.
 - One thing per turn: say or ask one thing, then wait.
-- Turns read as conversation, with no step names, numbers, or headers. Questions to the user use the Question and Options shape above, and check-ins, the recap, and the handoff report can use short lists.
+- After the status line, turns read as conversation, with no step names, numbers, or headers. Questions to the user use the Question and Options shape above, and check-ins, the recap, and the handoff report can use short lists.
 - Say the plain thing instead of a label you made up during the session, and name code only when the user names it first.
 - When the user asks about the code or the process, answer in a sentence or two, then go on.
 
@@ -113,4 +114,4 @@ Every code decision belongs to the builder, so the handoff report describes only
 
 ## Use loop
 
-End by inviting the user to build it, use it, and tell you what's off. Their next `/bb-vibe` run starts again at Read first, with the code, the glossary, and the product decision records as they are then.
+End by telling the user the handoff report is ready for a separate build run, for example by passing it to `/write-prompt`. Invite them to come back with another `/bb-vibe` run once they've used it and know what's off. That run starts again at Read first, with the code, the glossary, and the product decision records as they are then.

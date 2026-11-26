@@ -1,6 +1,6 @@
 # Examples
 
-These use a new mobile game named Stacker: tap to drop a sliding block on the tower, the overhang is cut off, and a full miss ends the run. Nothing is built yet; there is a pastel mockup. The bad round comes from a real run. The good turns were written to show the shape.
+These use a new mobile game named Stacker: tap to drop a sliding block on the tower, the overhang is cut off, and a full miss ends the run. Nothing is built yet; there is a pastel mockup. The bad round comes from a real run. The good turns were written to show the shape, and they leave out the status line that starts each reply.
 
 ## Bad: a questionnaire instead of a conversation
 
