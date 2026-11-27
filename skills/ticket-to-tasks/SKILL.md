@@ -35,7 +35,7 @@ That mode replaces the tracker contract, specification publication, and task pub
 
 ## Gather context
 
-Read `AGENTS.md`, and read the document that its index names for creating or changing a ticket, usually `docs/process/tickets.md`. Resolve the tracker, target, classifications, release behavior, and relationships from its Tracker contract section, and follow its rules. A repository that has not migrated points to the legacy contract `docs/agents/bb-skills.md` instead.
+Find the tracker contract with [the contract lookup](../setup-bb-skills/references/contract-lookup.md). Resolve the tracker, target, classifications, release behavior, and relationships from its Tracker contract section, and follow its rules.
 If the contract is missing or inconsistent for a part that the invocation instructions leave open, direct the user to `$setup-bb-skills` before publishing.
 
 Resolve the existing ticket from the user's reference or current conversation.
@@ -97,7 +97,7 @@ Verify specification updates and show the overview again for approval. Show a fu
 
 ## Publish approved tasks
 
-Reread the tracker contract, parent specification, and existing children before publication.
+Reread the tracker contract file that the lookup found, the parent specification, and existing children before publication.
 If a material change affects an approved draft, revise that draft and obtain approval for the changed work.
 If a new equivalent task appears, propose its reuse in the overview before creating any duplicate.
 

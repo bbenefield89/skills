@@ -1,6 +1,6 @@
 ---
 name: setup-bb-skills
-description: Configures a repository and its issue tracker for the BB ticket publishing skills by reconciling tracker concepts and writing the tracker contract and ticket rules in docs/process/tickets.md. Use when a repository needs setup for create-ticket or ticket-to-tasks, or when its tracker conventions change.
+description: Configures a repository and its issue tracker for the BB ticket publishing skills by reconciling tracker concepts and writing the tracker contract and ticket rules to the repository's docs/process/tickets.md or to a user-scoped contract in ~/.agents/bb-skills. Use when a repository needs setup for create-ticket or ticket-to-tasks, or when its tracker conventions change.
 ---
 
 # Set Up BB Skills
@@ -33,6 +33,7 @@ Approval covers only the exact proposal shown. Repeat the gate when a material c
 Inspect:
 
 - repository instructions, `docs/process/tickets.md`, and the legacy contract `docs/agents/bb-skills.md`;
+- the user contract in `~/.agents/bb-skills/` that matches the `origin` remote, by the rules in [the contract lookup](references/contract-lookup.md);
 - Git remotes and evidence of the tracker in use;
 - available authenticated tracker tools or connectors, without exposing credentials;
 - existing ticket, task, executor, and needs-details classifications;
@@ -41,14 +42,17 @@ Inspect:
 
 Ask the user to confirm the tracker and every conceptual mapping in the reference. Ask rather than assuming that a platform's common convention is wanted.
 
+When the repository has no `docs/process/tickets.md` and no legacy contract, ask the user whether to write repository scope or user scope, as the Contract scope section of the reference states. Ask every time, and select no default.
+
 ## Proposal
 
 Present:
 
 - the exact repository and tracker target;
-- the complete skill-owned block of `docs/process/tickets.md` that will be written, with the contract values;
-- the `AGENTS.md` index row to add;
-- the legacy contract and pointer to remove;
+- the contract scope;
+- the path of the contract file, and the complete skill-owned block that will be written to it, with the contract values;
+- for repository scope, the `AGENTS.md` index row to add, and the legacy contract and pointer to remove;
+- for user scope, the `index.json` entry to add or change, and the other patterns that name the same contract file;
 - tracker objects to create, reuse, or change;
 - unsupported native concepts and any proposed fallback;
 - conflicts or legacy configuration that will be preserved.
@@ -60,8 +64,8 @@ Do not include unchanged tracker objects as proposed mutations.
 After approval:
 
 1. Reconcile the confirmed tracker configuration using available capabilities.
-2. Write the skill-owned block of `docs/process/tickets.md` as [REFERENCE.md](REFERENCE.md) states. Do not change text outside the block.
-3. Add the `AGENTS.md` index row. When `AGENTS.md` does not exist or has no `## Before you…` table, run `$setup-agents-md` first.
+2. Write the skill-owned block of the contract file as [REFERENCE.md](REFERENCE.md) states. Do not change text outside the block.
+3. For repository scope, add the `AGENTS.md` index row. When `AGENTS.md` does not exist or has no `## Before you…` table, run `$setup-agents-md` first. For user scope, add or change the approved `index.json` entry, and write nothing in the repository.
 4. Remove the approved legacy contract and pointer.
 5. Preserve unrelated instructions and repository configuration.
 6. Verify the contract and tracker match.

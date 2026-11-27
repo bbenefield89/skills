@@ -26,7 +26,7 @@ Find the tracker from the form of the reference:
 |---|---|---|
 | Jira URL, or a key that matches `[A-Z][A-Z0-9]+-\d+` | Jira | The Jira/Atlassian MCP tools or connector. Take the site from the URL when one is given. Otherwise get the cloudId from the accessible-resources lookup. Never hard-code a site. |
 | GitHub issue URL, or `#123` | GitHub | The `gh` CLI: `gh issue view <number> [--repo <owner>/<repo>]` |
-| Bare number, or unclear form | From `docs/process/tickets.md` | Read the tracker contract there. If the file does not exist, ask the user. |
+| Bare number, or unclear form | From the tracker contract | Find the contract with [the contract lookup](../setup-bb-skills/references/contract-lookup.md). If no contract is found, ask the user. |
 
 ## Steps
 

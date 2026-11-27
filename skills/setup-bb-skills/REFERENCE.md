@@ -27,14 +27,25 @@ A concept may be represented by a label, issue type, field, status, relationship
 - Ask before changing an existing name or meaning.
 - Prefer native relationships when the user confirms them.
 - A textual fallback is a distinct configuration choice, not an automatic downgrade.
-- Never place credentials, tokens, or private connection material in the contract.
+- Never place credentials, tokens, or private connection material in a contract of either scope or in `index.json`.
 - Discover tracker operations from available tools and current capabilities; do not require a hardcoded platform recipe.
 
-## Repository document
+## Contract scope
 
-Write the tracker contract and the ticket rules to `docs/process/tickets.md` from [templates/tickets.md](templates/tickets.md). Replace each placeholder in the Tracker contract with a confirmed value. Write only confirmed repository configuration. Keep the table shape exactly, because other skills and scripts read the rows.
+A contract has one of two scopes. [The contract lookup](references/contract-lookup.md) gives the order in which the consuming skills read them.
 
-The block starts with `<!-- setup-bb-skills:tickets:start;version=<N> -->` and ends with `<!-- setup-bb-skills:tickets:end -->`. The repository owns all text outside the block, including its project rules. Never change that text.
+- **Repository scope:** the contract is `docs/process/tickets.md` in the repository, with the `AGENTS.md` index row. It suits a repository whose team accepts the file.
+- **User scope:** the contract is a file in `~/.agents/bb-skills/contracts/`, with an entry in `~/.agents/bb-skills/index.json`. It writes nothing in the repository. It suits a shared repository where the user is the only person who uses these skills.
+
+When the repository has `docs/process/tickets.md` or the legacy contract, keep repository scope. When it has neither, ask the user which scope to write. Ask every time, and select no default. When a user contract matches the repository, read its values as existing configuration.
+
+When the user selects repository scope and a user contract also matches, leave the user contract in place. Its pattern can match other repositories, and the repository contract wins in this repository.
+
+## Contract document
+
+Write the tracker contract and the ticket rules to the contract file of the selected scope from [templates/tickets.md](templates/tickets.md). Replace each placeholder in the Tracker contract with a confirmed value. Write only confirmed repository configuration. Keep the table shape exactly, because other skills and scripts read the rows.
+
+The block starts with `<!-- setup-bb-skills:tickets:start;version=<N> -->` and ends with `<!-- setup-bb-skills:tickets:end -->`. The owner of the file owns all text outside the block, including its project rules: the repository for repository scope, and the user for user scope. Never change that text.
 
 Compare only the block with the template filled with the confirmed values. Ignore line-ending differences.
 
@@ -48,6 +59,21 @@ To change a rule, edit only the template, and raise the version in its start mar
 
 Do not add instructions for running skills, domain-document rules, PR lifecycle, task closure, or implementation order.
 
+## User contract
+
+For user scope, write these files in `~/.agents/bb-skills/`. Create the folder and its `contracts/` folder when they do not exist.
+
+- **Contract file:** `contracts/<name>.md`. Propose `<name>` from the tracker target, such as `facs.md`, and use the name that the user confirms. When the file exists, apply the block states above to it.
+- **Index entry:** an entry in `index.json` with the format in [the contract lookup](references/contract-lookup.md). When the file does not exist, create it as `{ "contracts": [] }`. Propose the exact normalized remote of the repository as the pattern. When the user wants one contract for many repositories, propose a wider pattern, such as `dev.azure.com/<org>/*`.
+
+Before you propose the entry:
+
+- Do not add a second entry with the same pattern. When one exists, propose to change only its `contract` path, and only when the path differs.
+- When another entry with a different contract also matches the repository, show both entries, and ask the user how to resolve the overlap.
+- When the contract file is also named by other entries, list those patterns in the proposal. A change to the file applies to each repository that they match.
+
+Keep `index.json` valid JSON, and preserve every other entry.
+
 ## Legacy contract
 
 Earlier releases wrote the contract to `docs/agents/bb-skills.md`, with this pointer in `AGENTS.md` or `CLAUDE.md`:
@@ -60,7 +86,7 @@ Read its values as existing configuration. Propose to write them to `docs/proces
 
 ## AGENTS.md index row
 
-Add this row to the `## Before you…` table in `AGENTS.md` when no row names `docs/process/tickets.md`:
+For repository scope, add this row to the `## Before you…` table in `AGENTS.md` when no row names `docs/process/tickets.md`:
 
 ```markdown
 | create or change a ticket | `docs/process/tickets.md` |
@@ -86,8 +112,9 @@ If a platform cannot configure a confirmed mechanism through available tools, re
 
 Confirm:
 
-- the skill-owned block of `docs/process/tickets.md` contains every confirmed mapping exactly once;
-- `AGENTS.md` names `docs/process/tickets.md` in exactly one row;
+- the skill-owned block of the contract file contains every confirmed mapping exactly once;
+- for repository scope, `AGENTS.md` names `docs/process/tickets.md` in exactly one row;
+- for user scope, `index.json` is valid JSON, exactly one entry matches the normalized remote of the repository, that entry names the contract file, and the repository has no new or changed file;
 - no legacy contract or pointer remains, unless the user chose to keep it;
 - classifications have the confirmed meanings;
 - configured relationships are available;

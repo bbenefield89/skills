@@ -19,7 +19,7 @@ Create the lightweight ticket that starts the workflow. Set its release grouping
 
 ## Preconditions
 
-Read `AGENTS.md`, and read the document that its index names for creating or changing a ticket, usually `docs/process/tickets.md`. Its Tracker contract section is the tracker contract. Follow its rules and its project rules. A repository that has not migrated points to the legacy contract `docs/agents/bb-skills.md` instead. If the contract is absent, incomplete, or contradicts the tracker, stop and direct the user to `$setup-bb-skills`.
+Find the tracker contract with [the contract lookup](../setup-bb-skills/references/contract-lookup.md). Its Tracker contract section is the tracker contract. Follow its rules and its project rules. If the contract is absent, incomplete, or contradicts the tracker, stop and direct the user to `$setup-bb-skills`.
 
 Resolve the tracker target from the contract and current repository. If the target is ambiguous, ask before continuing.
 
