@@ -38,6 +38,7 @@ List each gap that the material does not answer and that would change the prompt
 
 Ask about each gap. Ask independent questions together, and give a recommended answer for each question.
 If the `AskUserQuestion` tool is available, use it. It accepts up to four questions in each call.
+If more than four gaps exist, ask the first four, then ask the rest in the next call. Do not drop, merge, or assume a gap to fit one call.
 If an answer opens a new gap, ask again.
 
 Do not invent a requirement, a path, or a command to fill a gap.
