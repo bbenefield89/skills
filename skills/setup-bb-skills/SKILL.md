@@ -1,6 +1,6 @@
 ---
 name: setup-bb-skills
-description: Configures a repository and its issue tracker for the BB ticket publishing skills by reconciling tracker concepts and writing the tracker contract and ticket rules to the repository's docs/process/tickets.md or to a user-scoped contract in ~/.agents/bb-skills. Use when a repository needs setup for create-ticket or ticket-to-tasks, or when its tracker conventions change.
+description: Configures a repository and its issue tracker for the BB ticket publishing skills by reconciling tracker concepts and writing the tracker contract and ticket rules to the repository's docs/process/tickets.md or to a user-scoped contract in ~/.agents/bb-skills, and the start-ticket session title of the repository. Use when a repository needs setup for create-ticket, ticket-to-tasks, or start-ticket, or when its tracker conventions or session title change.
 ---
 
 # Set Up BB Skills
@@ -34,6 +34,7 @@ Inspect:
 
 - repository instructions, `docs/process/tickets.md`, and the legacy contract `docs/agents/bb-skills.md`;
 - the user contract in `~/.agents/bb-skills/` that matches the `origin` remote, by the rules in [the contract lookup](references/contract-lookup.md);
+- the session title of the repository in `~/.agents/bb-skills/session-titles.json`, by the rules in [the session titles reference](references/session-titles.md);
 - Git remotes and evidence of the tracker in use;
 - available authenticated tracker tools or connectors, without exposing credentials;
 - existing ticket, task, executor, and needs-details classifications;
@@ -44,6 +45,8 @@ Ask the user to confirm the tracker and every conceptual mapping in the referenc
 
 When the repository has no `docs/process/tickets.md` and no legacy contract, ask the user whether to write repository scope or user scope, as the Contract scope section of the reference states. Ask every time, and select no default.
 
+Ask the user for the session title of the repository, in both scopes. Propose the title of the matching entry, or `{key}` when no entry matches.
+
 ## Proposal
 
 Present:
@@ -53,6 +56,7 @@ Present:
 - the path of the contract file, and the complete skill-owned block that will be written to it, with the contract values;
 - for repository scope, the `AGENTS.md` index row to add, and the legacy contract and pointer to remove;
 - for user scope, the `index.json` entry to add or change, and the other patterns that name the same contract file;
+- the `session-titles.json` entry to add or change;
 - tracker objects to create, reuse, or change;
 - unsupported native concepts and any proposed fallback;
 - conflicts or legacy configuration that will be preserved.
@@ -66,9 +70,10 @@ After approval:
 1. Reconcile the confirmed tracker configuration using available capabilities.
 2. Write the skill-owned block of the contract file as [REFERENCE.md](REFERENCE.md) states. Do not change text outside the block.
 3. For repository scope, add the `AGENTS.md` index row. When `AGENTS.md` does not exist or has no `## Before you…` table, run `$setup-agents-md` first. For user scope, add or change the approved `index.json` entry, and write nothing in the repository.
-4. Remove the approved legacy contract and pointer.
-5. Preserve unrelated instructions and repository configuration.
-6. Verify the contract and tracker match.
+4. Add or change the approved `session-titles.json` entry, as [REFERENCE.md](REFERENCE.md) states.
+5. Remove the approved legacy contract and pointer.
+6. Preserve unrelated instructions and repository configuration.
+7. Verify the contract and tracker match.
 
 Operations must be idempotent. Inspect before creating or updating. Stop on a partial failure and report exactly what changed and what remains.
 

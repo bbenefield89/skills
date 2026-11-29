@@ -74,6 +74,17 @@ Before you propose the entry:
 
 Keep `index.json` valid JSON, and preserve every other entry.
 
+## Session title
+
+Write the confirmed title to `~/.agents/bb-skills/session-titles.json`, in both scopes. [The session titles reference](references/session-titles.md) gives the format and how `start-ticket` reads it. When the file does not exist, create it as `{ "titles": [] }`.
+
+- Propose the exact normalized remote of the repository as the pattern. Each repository can have a different title.
+- Write an entry also when the title is `{key}`. `start-ticket` stops when the file does not exist, so the file shows that setup ran on this machine.
+- Do not add a second entry with the same pattern. When one exists, propose to change only its `title`, and only when the title differs.
+- When an earlier entry with a different pattern also matches the repository, it hides the new entry. Show that entry, and propose to put the new entry above it.
+
+Keep `session-titles.json` valid JSON, and preserve every other entry and the order of the entries.
+
 ## Legacy contract
 
 Earlier releases wrote the contract to `docs/agents/bb-skills.md`, with this pointer in `AGENTS.md` or `CLAUDE.md`:
@@ -115,6 +126,7 @@ Confirm:
 - the skill-owned block of the contract file contains every confirmed mapping exactly once;
 - for repository scope, `AGENTS.md` names `docs/process/tickets.md` in exactly one row;
 - for user scope, `index.json` is valid JSON, exactly one entry matches the normalized remote of the repository, that entry names the contract file, and the repository has no new or changed file;
+- `session-titles.json` is valid JSON, and the first entry that matches the normalized remote of the repository has the confirmed title;
 - no legacy contract or pointer remains, unless the user chose to keep it;
 - classifications have the confirmed meanings;
 - configured relationships are available;

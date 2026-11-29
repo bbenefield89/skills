@@ -14,7 +14,7 @@ If the shared skill or profile is unavailable, state that limit in the response.
 This notice is the only exception to an exact-output rule.
 Then apply ASD-STE100 as closely as possible from the available context.
 
-Sync with origin, put the session on the ticket branch, and explain the ticket. Do that work and nothing else: make no code edits, run no build, create no worktree, and write nothing to the tracker. Do not offer or start a code review. The user decides the next step.
+Name the session after the ticket, sync with origin, put the session on the ticket branch, and explain the ticket. Do that work and nothing else: make no code edits, run no build, create no worktree, and write nothing to the tracker. Do not offer or start a code review. The user decides the next step.
 
 ## Input
 
@@ -30,8 +30,14 @@ Find the tracker from the form of the reference:
 
 ## Steps
 
-1. **Check the working tree.** Run `git status --porcelain`. If it shows changes, stop before any checkout. List the changed files and ask the user how to proceed. Never move, stash, or discard uncommitted work without the user's choice.
-2. **Sync the default branch.**
+1. **Name the session.** Do this step only when a tool that renames the current session is available, such as `set_session_title` in the Claude desktop app. Otherwise go to step 2, and do not read the title file.
+
+   Find the title of the repository with [the session titles reference](../setup-bb-skills/references/session-titles.md), and replace `{key}` with the ticket key from the input.
+
+   - **Missing or malformed:** stop before step 2, so that nothing changes. Say which result you found, and for a malformed file, what is wrong. Ask the user to choose: run `setup-bb-skills`, or continue with the bare key this one time. When the user chooses setup, stop this skill; the user starts the ticket again after setup. When the user chooses to continue, rename the current session to the bare key, and go to step 2. Never create or repair the file.
+   - **A title:** rename the current session to it. When the rename is declined or fails, keep the current title, and continue.
+2. **Check the working tree.** Run `git status --porcelain`. If it shows changes, stop before any checkout. List the changed files and ask the user how to proceed. Never move, stash, or discard uncommitted work without the user's choice.
+3. **Sync the default branch.**
 
    ```bash
    git fetch origin --prune
@@ -41,8 +47,8 @@ Find the tracker from the form of the reference:
    ```
 
    If `origin/HEAD` is not set, use `main`, and say so. If the fast-forward fails, stop and report.
-3. **Resolve the branch name.** Use the name the user gives. If they give none, follow the repo's pattern: read `docs/process/git.md` if it exists, and look at existing names with `git branch -a`. Jira repos usually use the bare key, such as `FACS-899`. Find matches with `git branch -a --list "*<TICKET>*"`. If no pattern is clear, ask the user once.
-4. **Switch or create.** Use the one case that applies:
+4. **Resolve the branch name.** Use the name the user gives. If they give none, follow the repo's pattern: read `docs/process/git.md` if it exists, and look at existing names with `git branch -a`. Jira repos usually use the bare key, such as `FACS-899`. Find matches with `git branch -a --list "*<TICKET>*"`. If no pattern is clear, ask the user once.
+5. **Switch or create.** Use the one case that applies:
 
    | State | Command | Usual next step |
    |---|---|---|
@@ -51,13 +57,13 @@ Find the tracker from the form of the reference:
    | Neither exists | `git checkout -b <branch> origin/<default>` | New work from the latest default branch |
 
    If a local branch and its remote branch have diverged, stop and report. Do not reset or rebase.
-5. **Fetch the ticket** with the tool from the input table. If the tool or `gh` is not available or not authenticated, keep the git result and say that the ticket could not be fetched, and why.
-6. **Explain the ticket.** Write a short summary only. Do not invoke or turn on the `tldr` skill: it is a persistent mode, and this skill needs one short summary.
+6. **Fetch the ticket** with the tool from the input table. If the tool or `gh` is not available or not authenticated, keep the git result and say that the ticket could not be fetched, and why.
+7. **Explain the ticket.** Write a short summary only. Do not invoke or turn on the `tldr` skill: it is a persistent mode, and this skill needs one short summary.
 
 ## Output
 
 ```markdown
-**Branch:** `<branch>` (<case from step 4>) · default branch `<default>` at `<short sha>`
+**Branch:** `<branch>` (<case from step 5>) · default branch `<default>` at `<short sha>`
 
 **[<KEY or #N>: <title>](<url>)**
 - <what is asked>
