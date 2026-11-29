@@ -24,17 +24,22 @@ Find the tracker from the form of the reference:
 
 | Reference | Tracker | Fetch |
 |---|---|---|
-| Jira URL, or a key that matches `[A-Z][A-Z0-9]+-\d+` | Jira | The Jira/Atlassian MCP tools or connector. Take the site from the URL when one is given. Otherwise get the cloudId from the accessible-resources lookup. Never hard-code a site. |
-| GitHub issue URL, or `#123` | GitHub | The `gh` CLI: `gh issue view <number> [--repo <owner>/<repo>]` |
+| Jira URL, or a key that matches `[A-Z][A-Z0-9]+-\d+` when the tracker contract does not name GitHub | Jira | The Jira/Atlassian MCP tools or connector. Take the site from the URL when one is given. Otherwise get the cloudId from the accessible-resources lookup. Never hard-code a site. |
+| GitHub issue URL, `#123`, or a key that matches `[A-Z][A-Z0-9]+-\d+` when the tracker contract names GitHub | GitHub | The `gh` CLI: `gh issue view <number> [--repo <owner>/<repo>]` |
 | Bare number, or unclear form | From the tracker contract | Find the contract with [the contract lookup](../setup-bb-skills/references/contract-lookup.md). If no contract is found, ask the user. |
+
+For a key that matches `[A-Z][A-Z0-9]+-\d+`, find the tracker contract with [the contract lookup](../setup-bb-skills/references/contract-lookup.md):
+
+- When the contract names GitHub, the key is a GitHub issue. The issue number is the digits after the `-`: `HW-20` is issue #20. Accept any letter prefix that matches the pattern.
+- When the contract names Jira, or no contract is found, the key is a Jira key.
 
 ## Steps
 
 1. **Name the session.** Do this step only when a tool that renames the current session is available, such as `set_session_title` in the Claude desktop app. Otherwise go to step 2, and do not read the title file.
 
-   Find the title of the repository with [the session titles reference](../setup-bb-skills/references/session-titles.md), and replace `{key}` with the ticket key from the input.
+   Find the title of the repository with [the session titles reference](../setup-bb-skills/references/session-titles.md), and replace `{key}` with the ticket key, as that reference defines it: the full Jira key, such as `BIL-20`, or the GitHub issue number without `#`, such as `20`.
 
-   - **Missing or malformed:** stop before step 2, so that nothing changes. Say which result you found, and for a malformed file, what is wrong. Ask the user to choose: run `setup-bb-skills`, or continue with the bare key this one time. When the user chooses setup, stop this skill; the user starts the ticket again after setup. When the user chooses to continue, rename the current session to the bare key, and go to step 2. Never create or repair the file.
+   - **Missing or malformed:** stop before step 2, so that nothing changes. Say which result you found, and for a malformed file, what is wrong. Ask the user to choose: run `setup-bb-skills`, or continue with the bare key this one time. When the user chooses setup, stop this skill; the user starts the ticket again after setup. When the user chooses to continue, rename the current session to the bare key, such as `BIL-20` or `20`, and go to step 2. Never create or repair the file.
    - **A title:** rename the current session to it. When the rename is declined or fails, keep the current title, and continue.
 2. **Check the working tree.** Run `git status --porcelain`. If it shows changes, stop before any checkout. List the changed files and ask the user how to proceed. Never move, stash, or discard uncommitted work without the user's choice.
 3. **Sync the default branch.**

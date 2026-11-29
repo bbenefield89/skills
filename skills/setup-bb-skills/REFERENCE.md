@@ -76,7 +76,25 @@ Keep `index.json` valid JSON, and preserve every other entry.
 
 ## Session title
 
-Write the confirmed title to `~/.agents/bb-skills/session-titles.json`, in both scopes. [The session titles reference](references/session-titles.md) gives the format and how `start-ticket` reads it. When the file does not exist, create it as `{ "titles": [] }`.
+Write the confirmed title to `~/.agents/bb-skills/session-titles.json`, in both scopes. [The session titles reference](references/session-titles.md) gives the format, the value of `{key}`, and how `start-ticket` reads it. When the file does not exist, create it as `{ "titles": [] }`.
+
+Ask for the title in this order:
+
+1. When an entry matches the repository, propose its title first.
+2. Offer the two shapes for the confirmed tracker, from the table below. Ask the user for each acronym that a shape needs. Do not invent an acronym.
+3. Show the title that each shape gives for an example ticket of the repository.
+4. Accept any other title that the user types, when it contains `{key}` one time.
+
+| Tracker | Shape | Example ticket | Title |
+| --- | --- | --- | --- |
+| GitHub | `<project-ACR>-{key}` | #20 | `HW-20` |
+| GitHub | `[<repo-ACR>] <project-ACR>-{key}` | #20 | `[WEB] HW-20` |
+| Jira | `{key}` | `BIL-20` | `BIL-20` |
+| Jira | `[<repo-ACR>] {key}` | `BIL-20` | `[BAPI] BIL-20` |
+
+- The project acronym names the ticket series, such as `HW` for the issues of `octocat/hello-world`. A Jira key already contains it, so the Jira shapes do not ask for it.
+- The repository acronym names the repository, such as `BAPI` for `billing-api`. It is a different value from the project acronym.
+- The `[<repo-ACR>]` prefix is the choice of the user for each tracker. It does not belong to one tracker.
 
 - Propose the exact normalized remote of the repository as the pattern. Each repository can have a different title.
 - Write an entry also when the title is `{key}`. `start-ticket` stops when the file does not exist, so the file shows that setup ran on this machine.

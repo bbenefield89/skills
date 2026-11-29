@@ -45,7 +45,7 @@ Ask the user to confirm the tracker and every conceptual mapping in the referenc
 
 When the repository has no `docs/process/tickets.md` and no legacy contract, ask the user whether to write repository scope or user scope, as the Contract scope section of the reference states. Ask every time, and select no default.
 
-Ask the user for the session title of the repository, in both scopes. Propose the title of the matching entry, or `{key}` when no entry matches.
+Ask the user for the session title of the repository, in both scopes. Propose the title of the matching entry first. Then offer the title shapes for the tracker, ask for the acronyms, and accept a custom title, as the Session title section of the reference states.
 
 ## Proposal
 

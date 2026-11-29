@@ -12,13 +12,24 @@ The file is always user-scoped, also when the tracker contract has repository sc
 {
   "titles": [
     { "remote": "dev.azure.com/contoso/billing/billing-api", "title": "[BAPI] {key}" },
+    { "remote": "github.com/octocat/hello-world", "title": "HW-{key}" },
     { "remote": "dev.azure.com/contoso/*", "title": "{key}" }
   ]
 }
 ```
 
 - `remote` is a pattern for a normalized remote. It has the same form as a `remote` in `index.json`.
-- `title` is the session title. It must contain `{key}` one time. `{key}` is the ticket key: the Jira key, such as `FSI-100`, or `#<number>` for a GitHub issue. `{key}` alone gives the bare key.
+- `title` is the session title. It must contain `{key}` one time. `{key}` alone gives the bare key.
+- `{key}` is the ticket key:
+  - For a Jira issue, `{key}` is the full Jira key, such as `BIL-20`. The key already contains the project acronym.
+  - For a GitHub issue, `{key}` is the issue number without `#`. Issue #20 gives `20`.
+
+| Tracker | Ticket | Title | Result |
+| --- | --- | --- | --- |
+| Jira | `BIL-20` | `[BAPI] {key}` | `[BAPI] BIL-20` |
+| Jira | `BIL-20` | `{key}` | `BIL-20` |
+| GitHub | #20 | `HW-{key}` | `HW-20` |
+| GitHub | #20 | `{key}` | `20` |
 
 ## Find the title of a repository
 
