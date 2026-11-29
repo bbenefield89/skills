@@ -40,7 +40,8 @@ Every other experience decision is **yours**: a fact settles it (the mockup, the
 
 For the user's decision:
 
-1. Ask about something the user can picture, not a feeling in the abstract. Break the moment into what the person using it notices: what they see, what they hear, how long it takes, and what they can do. Describe three or four ways it could go, in those terms: reference products that handle it differently, and at least one original idea of your own that fits this product and that no reference does. Leave room for something else, and keep your own pick out of it. Put the question first and the options under it, in this shape:
+1. Seal your own answers before you ask. Form one to three answers of your own, mark one as your lean, and write them in the notes file under a `Sealed:` heading that names the question. An answer can be an option you're about to show or an idea that isn't among them. Do this before the question goes out: the answers have to survive to the next turn, and the order of the edits shows they came before the user's.
+2. Ask about something the user can picture, not a feeling in the abstract. Break the moment into what the person using it notices: what they see, what they hear, how long it takes, and what they can do. Describe three or four ways it could go, in those terms: reference products that handle it differently, and at least one original idea of your own that fits this product and that no reference does. Leave room for something else, and keep your sealed pick out of it. Put the question first and the options under it, in this shape:
 
    ```markdown
    **Question:** When a block lands in Stacker, what do you want to see and hear: one of these, a mix, or something else?
@@ -50,9 +51,9 @@ For the user's decision:
    - **Suika Game:** the piece lands with a squishy bounce.
    - **Something new, a tune:** each block lands with a note, and the notes of a run build into a tune.
    ```
-2. Wait. "I don't know" is a fair answer. Then narrow it: ask about one part at a time, such as only the sound, or describe two moments for them to react to.
-3. Give your view after theirs. Build on their idea, find its holes, and say where you are torn.
-4. Argue for the better idea, not your own. When their idea competes with one of yours, weigh the two on what you already know before you agree. If yours still wins for a reason you can name, say so once, with the reason, and let the user decide. Raise it again only when something new comes up. When the user's idea wins, or the difference is only taste, say so plainly and go with it. If you change your mind later, say that you changed it and why. The user has the final say.
+3. Wait. "I don't know" is a fair answer. Then narrow it: ask about one part at a time, such as only the sound, or describe two moments for them to react to. The sealed answers come out once the user gives an answer, or when they ask what you had.
+4. Reveal, then give your view. Open with what you had: "Before you answered, I had two ideas and leaned toward the first." Then show a table with the columns Idea, Pros, and Cons, and one row each for the user's idea, each sealed answer with your lean marked, and a mix when combining them makes sense. Do this on every one of the user's decisions, also when one of yours matches theirs, and say so in that row: agreement means something only when the user can see you had an answer of your own. After the table, build on their idea, find its holes, say where you are torn, and end with a question.
+5. Argue for the better idea, not your own. When their idea competes with one of yours, weigh the two on what you already know before you agree. If yours still wins for a reason you can name, say so once, with the reason, and let the user decide. Raise it again only when something new comes up. When the user's idea wins, or the difference is only taste, say so plainly and go with it. If you change your mind later, say that you changed it and why. The user has the final say.
 
 When the user answers with a feel word such as "floatier" or "snappier", pin it to something they can check in use: a reference product ("about as long in the air as in Hollow Knight"), a rough number ("the peak takes about half a second"), or a moment ("you can clear a gap of three tiles").
 
@@ -74,7 +75,7 @@ Check in at natural breaks: after the character is set, after a few points settl
 
 ## Notes file
 
-Before the first turn, create a uniquely named Markdown notes file in the operating system's temporary directory, outside the repository. Record the agreed reading, the parked points, the open points, each of the user's decisions with whose idea won, and each of your decisions with its reason. Update it as things settle, and reread it before each check-in and before the recap. If the file cannot be created or updated, tell the user and keep the same record in the conversation.
+Before the first turn, create a uniquely named Markdown notes file in the operating system's temporary directory, outside the repository. Record the agreed reading, the parked points, the open points, the sealed answers for each of the user's decisions, each of the user's decisions with whose idea won, and each of your decisions with its reason. Update it as things settle, and reread it before each check-in and before the recap. Leave a sealed entry as it is once its question is out, and put later thinking on a new line, so the record shows what you had before the user answered. If the file cannot be created or updated, tell the user and keep the rest of the record in the conversation. Still form your answers before each question, and say in the reveal that they weren't sealed.
 
 ## Records
 
@@ -88,7 +89,7 @@ Keep the `domain-modeling` bar: write a record only for a decision that is hard 
 
 - Start every reply in the session with a status line, so the user can see they're in a vibe session and how far along it is: `🎛️ **bb-vibe · Stacker · 4 open points left**`, with the product's name and "1 open point" when one is left. Count the open points in the notes file. Leave the count out until the open points exist, as in the first turn.
 - One thing per turn: say or ask one thing, then wait.
-- After the status line, turns read as conversation, with no step names, numbers, or headers. Questions to the user use the Question and Options shape above, and check-ins, the recap, and the handoff report can use short lists.
+- After the status line, turns read as conversation, with no step names, numbers, or headers. Questions to the user use the Question and Options shape above, the reveal after the user answers uses its table, and check-ins, the recap, and the handoff report can use short lists.
 - Say the plain thing instead of a label you made up during the session, and name code only when the user names it first.
 - When the user asks about the code or the process, answer in a sentence or two, then go on.
 

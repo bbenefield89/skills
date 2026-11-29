@@ -57,9 +57,28 @@ The user said: "This kind of guides us to copying everything. I don't mind the s
 
 Fix: put at least one original idea beside the references in every question.
 
+## Good: the reveal after the user answers
+
+Before asking the first open point above, the agent sealed its answers in the notes file:
+
+```markdown
+## Sealed: what a landing looks and sounds like
+- The tune, from the options. (Lean.)
+- Not in the options: the cut edge glows for a moment, so you see how close you were.
+```
+
 User: "Stack, but I want it to feel a bit heavier when it lands."
 
-> I like that. Stack can feel weightless, and a heavy landing gives the tap more punch. The risk is that a big landing slows the rhythm when you're stacking fast. What if the block lands with a short thud and a tiny squash, over in about a tenth of a second, so it feels heavy without slowing you down?
+> Before you answered, I had two ideas and leaned toward the first.
+>
+> | Idea | Pros | Cons |
+> |---|---|---|
+> | **Yours:** Stack's clean landing, but heavier | Keeps the calm rhythm; the tap gets more punch | A big landing can slow the rhythm when you're stacking fast |
+> | **Mine (my lean):** each landing plays a note, and a run builds a tune | No other stacking game does it; a good run sounds good | Lost with the sound off, which is common on a bus; the notes can grate if they're not tuned well |
+> | **Mine:** the cut edge glows for a moment | You see how close you were, even with the sound off | Adds light to a pastel look that's calm now |
+> | **Mix:** your heavy landing, with the note riding on the thud | Punch and the tune together | Two things to tune, and it may be too much for every tap |
+>
+> I'd go with yours, kept quick: a short thud and a tiny squash, over in about a tenth of a second, so it feels heavy without slowing you down. The tune can come back as its own point later. Which way are you leaning?
 
 ## Good: check-in
 

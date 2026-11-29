@@ -1,6 +1,6 @@
 # Examples
 
-Most of these use a ticket named "Prevent a Drop while the claw is above the prize chute" in a Godot game. The pair about defending your own idea comes from a Cebuano language-learning app. The bad turns and the reaction to the user's ideas come from real runs. The code walk and the check-in were written to show the shape, so their code names are illustrative. All of them leave out the status line that starts each reply.
+Most of these use a ticket named "Prevent a Drop while the claw is above the prize chute" in a Godot game. The pair about defending your own idea comes from a Cebuano language-learning app, and the pair about sealing your own answers comes from a lighting ticket for the same claw-machine game. The bad turns and the reaction to the user's ideas come from real runs. The code walk, the check-in, and the reveal were written to show the shape, so their code names and table rows are illustrative. All of them leave out the status line that starts each reply.
 
 ## Bad: a form instead of a conversation
 
@@ -27,6 +27,37 @@ User: "Correct."
 The agent asked, "How are you picturing solving it?" The user offered three ideas: a vertical Area3D above the chute, a Marker3D, and a calculation of the chute area. The agent said that two of them matched its own options and that its first pick had been the calculation. It gave the strengths and costs of each idea. The area is visible and resizable in the editor, and it fits the existing sensor areas, but it needs a new node and the right collision layers. A marker is only a point, so it is a weaker version of the calculation. Then it said the user's area beat its own first pick and asked:
 
 > What do you think? Do you see anything I missed?
+
+## Bad: no answer of your own
+
+On the lighting ticket, the agent asked where the claw machine is. The user answered: an arcade, maybe a claw-machine arcade, with other noise, indoor lighting, and people walking around. The agent replied, "I like that. It's the place where a claw machine naturally lives, and it answers the lighting question for us," and built on it.
+
+The user asked: "What was your idea before I answered?"
+
+The agent said it had held back so it wouldn't steer the user, but it hadn't formed a real idea of where the machine lives, so there was nothing hidden. It had leaned toward evening on an earlier question, which the user never answered, and it hadn't opened the concept image that the ticket points to. Its agreement told the user nothing, because nothing of the agent's went into the decision.
+
+Fix: before the question goes out, seal your answers in the notes file:
+
+```markdown
+## Sealed: where the claw machine is
+- A quiet arcade corner after hours. (Lean.)
+- A plain studio backdrop, no setting.
+```
+
+## Good: the reveal
+
+The same move as the reaction above, with the answers sealed first and laid out as a table. After the user answers with the busy arcade:
+
+> Before you answered, I had two ideas and leaned toward the first.
+>
+> | Idea | Pros | Cons |
+> |---|---|---|
+> | **Yours:** a busy arcade with people walking by | Light comes from things you can name; the scene feels alive | More background to draw on mobile web; motion behind the glass can pull focus from the stuffies |
+> | **Mine (my lean):** a quiet arcade corner after hours | Same named light sources, calmer; the machine is the brightest thing in view | Less life; can read as empty or lonely |
+> | **Mine:** a plain studio backdrop, no setting | Cheapest; matches a product-shot look | Nothing explains the colored lights; feels like a menu, not a place |
+> | **Mix:** your busy arcade, kept dim and blurred behind the machine | Keeps your life and motion, keeps focus on the prizes | Needs care so the blur still reads as people |
+>
+> I'd go with the mix. Which way are you leaning?
 
 ## Bad: agreeing before weighing
 
