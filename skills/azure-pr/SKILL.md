@@ -21,13 +21,16 @@ This skill has two modes. Each mode writes to Azure DevOps and to Jira:
 - `create`: Create a PR for the current branch, add or pick the reviewers, and move the
   Jira ticket into review. Follow [create.md](references/create.md).
 - `review`: Cast the user's vote on a PR, and then move or hand off the Jira
-  ticket. Follow [review.md](references/review.md).
+  ticket. Before an `approve` vote, resolve the open threads that the user
+  started. Follow [review.md](references/review.md).
 
 If the user gives no mode, select the mode from the request. If the request
 does not identify one mode, ask.
 
 The skill never completes, merges, or abandons a PR. It never posts PR comments
-and never changes branch policies.
+and never changes branch policies. The only thread change is for an `approve`
+vote: the skill sets the status of each open thread that the user started to
+resolved.
 
 ## Confirmation
 
@@ -80,6 +83,9 @@ After the writes, read back each changed item and report:
 - The PR link and the PR state that Azure DevOps returned.
 - Each reviewer and the reviewer's required or optional state and vote. For
   review mode, show the user's rank and vote.
+- For an `approve` vote, each thread that the skill resolved: the thread ID,
+  the file path or "general comment", and the status that Azure DevOps
+  returned.
 - The Jira ticket link, its new status, and its new assignee.
 - Each skipped or failed step and the manual action that the user must do.
 

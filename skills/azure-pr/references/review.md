@@ -46,6 +46,31 @@
 10. If the user is not in the list, use the `adoId` of the entry in the alias
     file whose aliases include `me`. The user has no rank yet. If the alias file
     has no such entry, stop and report.
+11. If the vote is `approve`, read the PR threads. For the other votes, skip
+    this item. Write the output to a file, and parse the file. On some
+    machines `az` writes an encoding warning to stderr, and that text breaks
+    the JSON when it goes into the same stream.
+
+    ```bash
+    az devops invoke --org <org> --area git --resource pullRequestThreads \
+      --route-parameters project=<project> repositoryId=<repo> pullRequestId=<id> \
+      --api-version 7.1 -o json > <threads-file>
+    ```
+
+    The response has a `value` array of threads. An **open thread of the
+    user** has all of these properties:
+    - `isDeleted` is not true.
+    - `comments[0].commentType` is `text`. A `system` thread is an Azure
+      DevOps event, not a comment.
+    - `comments[0].author.uniqueName` matches the user's name from item 9,
+      without case.
+    - `status` is `active` or `pending`.
+
+    Record the `id` of each open thread of the user, the file path from
+    `threadContext.filePath`, and the first line of `comments[0].content`. A
+    thread without `threadContext` is a general comment. Keep every other
+    thread as it is. This includes threads with the status `fixed`, `wontFix`,
+    `closed`, or `byDesign`, and threads that another person started.
 
 ## 2. Plan the Jira write
 
@@ -93,12 +118,48 @@ Show one preview:
   text. Ask this question with `--yes` too, because it has no default. Ask it
   with the preview, before any write.
 - Each required reviewer and the reviewer's current vote.
+- For `approve`, each open thread of the user that step 4 resolves: the thread
+  ID, the file path or "general comment", and the first line of the first
+  comment. If there are none, show "No open threads of the user".
 - The Jira write: the transition, if any, and the new assignee. Or the reason
   that the skill skips the Jira write.
 
 Wait for approval as [SKILL.md](../SKILL.md) describes.
 
-## 4. Vote
+## 4. Resolve the user's threads
+
+Do this step only for `approve`. For the other votes, go to step 5. The open
+threads stay open for the author to address.
+
+The vote and the Jira write wait until each open thread of the user is
+resolved. If step 1 found no open thread of the user, go to step 5.
+
+1. Write the body to a UTF-8 file without a BOM, in the scratchpad or the OS
+   temporary directory. Azure DevOps shows the `fixed` status as "Resolved".
+
+   ```json
+   {"status": "fixed"}
+   ```
+
+2. Resolve each open thread from the preview. Use one call for each thread:
+
+   ```bash
+   az devops invoke --org <org> --area git --resource pullRequestThreads \
+     --route-parameters project=<project> repositoryId=<repo> pullRequestId=<id> \
+     threadId=<thread id> --http-method PATCH --in-file <body-file> \
+     --api-version 7.1 -o json
+   ```
+
+3. Read the threads again with the call from step 1, item 11. Check that each
+   thread from the preview now has the status `fixed`.
+4. If a call fails, or a thread from the preview does not have the status
+   `fixed`, stop. Do not vote, and do not write to Jira. Report each thread
+   that is still open and the error.
+5. If the readback shows an open thread of the user that the preview did not
+   list, show the thread and wait for fresh approval. Resolve it with item 2,
+   and then do item 3 again.
+
+## 5. Vote
 
 Do not use `az repos pr set-vote`. It sends the vote without `isRequired`, and
 Azure DevOps then changes the voter to an optional reviewer.
@@ -129,7 +190,7 @@ Azure DevOps then changes the voter to an optional reviewer.
    the planned `isRequired` value, which restores the rank. Do not run it. Wait
    for fresh approval.
 
-## 5. Update Jira
+## 6. Update Jira
 
 1. Read the PR reviewers again. If a reviewer voted after the preview and the
    change alters the plan, show the new plan and wait for approval.
@@ -139,6 +200,9 @@ Azure DevOps then changes the voter to an optional reviewer.
 
 If a Jira write fails, keep the vote. Report the failed step for manual action.
 
-Review mode is complete when the vote has the expected value, the user's rank
-is unchanged, and when the Jira
-ticket matches the plan or has a reported reason for the skip.
+Review mode is complete when these conditions are true:
+
+- For `approve`, each open thread of the user has the status `fixed`.
+- The vote has the expected value.
+- The user's rank is unchanged.
+- The Jira ticket matches the plan, or has a reported reason for the skip.
