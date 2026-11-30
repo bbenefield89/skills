@@ -57,7 +57,16 @@ reviewer and one `Kosovo` reviewer from the alias file. Only entries with
 
 3. **Ticket load.** For each candidate, count the Jira tickets of the same
    project key that are assigned to the candidate in `PR Code Review` or
-   `In Development`.
+   `In Development`, in an active sprint. Get the `<accountId>` with
+   `lookupJiraAccountId` and the candidate's email. Use this JQL:
+
+   ```text
+   project = <KEY> AND assignee = "<accountId>" AND status in ("PR Code Review", "In Development") AND sprint in openSprints()
+   ```
+
+   A ticket with no sprint, or only in a closed or future sprint, does not
+   count. That ticket is not current work. It does not take the reviewer's time
+   in this sprint.
 4. **Pick.** In each region, pick the candidate with the lowest review load.
    Use the ticket load to break a tie. If a tie remains, pick the candidate who
    least recently reviewed one of the user's PRs.
@@ -76,8 +85,9 @@ first. Give it to the reviewer who will probably start the review sooner:
   ticket load that will delay this review.
 
 Put the first reviewer first in the required-reviewer list. In the preview, show
-each candidate's calendar state, review load, and ticket load. Give the reason
-for each pick and for the ticket order in one line each.
+each candidate's calendar state, review load, and ticket load in the current
+sprint. Give the reason for each pick and for the ticket order in one line
+each.
 
 ## 4. Check for an existing PR
 
