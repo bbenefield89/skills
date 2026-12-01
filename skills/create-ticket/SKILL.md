@@ -71,6 +71,13 @@ Use exact repository label names and meanings, including relevant user-requested
 Retain required classification and needs-details labels. If no additional label fits, use only the required labels.
 Report any unavailable user-requested labels in the preview.
 
+For a Jira tracker whose project rules map repositories to labels, apply exactly one repository label:
+
+- Select the repository that the ticket's work applies to. Start from the current repository's `origin` remote, normalized as in [the contract lookup](../setup-bb-skills/references/contract-lookup.md#normalize-a-remote). When the conversation says that the work applies to a different mapped repository, use that repository.
+- When no mapped repository matches, or the repository is unclear, ask the user which repository the work applies to.
+- A ticket applies to one repository. When the work spans more than one mapped repository, stop and ask the user for direction.
+- Apply the label that the project rules map to the selected repository when that label exists in the tracker. Otherwise report it as unavailable in the preview.
+
 For GitHub Issues, release grouping means the milestone that represents the development phase.
 
 If the user supplied a release grouping, use it without a separate selection question. Omit release grouping only when the contract says it is not used.
@@ -119,6 +126,7 @@ Preview:
 - ticket classification;
 - needs-details state;
 - complete label set and the reason for each additional label;
+- repository label and the repository that it comes from, when the project rules map repository labels;
 - release grouping, the reason for it, and each assumed grouping meaning;
 - intended position in the project's TODO column;
 - every proposed blocker addition, removal, or replacement, with affected ticket identifiers, dependency direction, and a reason.
@@ -131,6 +139,6 @@ Then:
 3. Move the ticket to the approved position.
 4. Apply the approved blocker additions, removals, and replacements.
 5. Read back each affected ticket's native relationships and remaining unfinished blockers, plus the new ticket's neighboring TODO tickets.
-6. Read back the ticket's labels and verify every confirmed value. Report each ticket's resulting blocking state.
+6. Read back the ticket's labels, including the repository label, and verify every confirmed value. Report each ticket's resulting blocking state.
 
 Create no specification or child tasks. On a partial failure, do not delete the ticket; report what succeeded and what remains.
