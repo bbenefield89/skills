@@ -1,6 +1,6 @@
 ---
 name: start-ticket
-description: Syncs the local repository with origin, switches to or creates the branch for a Jira or GitHub ticket, and gives a short summary of the ticket. Use when the user starts a new chat on a ticket, types "/start-ticket FACS-899" or a ticket URL, or says "sync with remote, switch to <ticket>, and explain it".
+description: Syncs the local repository with origin, switches to or creates the branch for a Jira or GitHub ticket, moves a ticket on a new branch to the in-progress status of its board, and gives a short summary of the ticket. Use when the user starts a new chat on a ticket, types "/start-ticket FACS-899" or a ticket URL, or says "sync with remote, switch to <ticket>, and explain it".
 ---
 
 # Start a ticket
@@ -14,7 +14,7 @@ If the shared skill or profile is unavailable, state that limit in the response.
 This notice is the only exception to an exact-output rule.
 Then apply ASD-STE100 as closely as possible from the available context.
 
-Name the session after the ticket, sync with origin, put the session on the ticket branch, and explain the ticket. Do that work and nothing else: make no code edits, run no build, create no worktree, and write nothing to the tracker. Do not offer or start a code review. The user decides the next step.
+Name the session after the ticket, sync with origin, put the session on the ticket branch, and explain the ticket. Do that work and nothing else: make no code edits, run no build, and create no worktree. The one tracker write is the status move in step 7, and only for a new branch. Do not offer or start a code review. The user decides the next step.
 
 ## Input
 
@@ -63,12 +63,19 @@ For a key that matches `[A-Z][A-Z0-9]+-\d+`, find the tracker contract with [the
 
    If a local branch and its remote branch have diverged, stop and report. Do not reset or rebase.
 6. **Fetch the ticket** with the tool from the input table. If the tool or `gh` is not available or not authenticated, keep the git result and say that the ticket could not be fetched, and why.
-7. **Explain the ticket.** Write a short summary only. Do not invoke or turn on the `tldr` skill: it is a persistent mode, and this skill needs one short summary.
+7. **Move the ticket to in progress.** Do this step only in the "Neither exists" case of step 5. In the other cases, leave the status alone and report "not moved: existing branch". Do not ask for confirmation.
+
+   - **Move only a ticket that is not started or is held.** Find this from the workflow, not from a fixed list of names. In Jira, the status category is "To Do" (such as OPEN, TODO, or BACKLOG), or the status is a blocked or on-hold status. A ticket that is in progress, in review, in QA, or done does not move: report "not moved: already <status>".
+   - **Jira.** Read the transitions that the issue offers now with the Jira/Atlassian MCP tools or connector. Select the transition whose target status is in the "In Progress" category. When more than one qualifies, prefer the one named like "In Progress" or "Start Progress". When none qualifies, or the choice is still unclear, do not transition: report "not moved: <reason>" and list the available transitions. Never hard-code a status ID or a transition ID.
+   - **GitHub.** Set the Status field of the issue's GitHub Projects item, as [the GitHub Projects reference](references/github-projects.md) states.
+   - **A failure.** When the tool is not available, not authenticated, or the write fails, keep the git result and the summary, and report "not moved: <error>". Never stop the skill because of this step.
+8. **Explain the ticket.** Write a short summary only. Do not invoke or turn on the `tldr` skill: it is a persistent mode, and this skill needs one short summary.
 
 ## Output
 
 ```markdown
 **Branch:** `<branch>` (<case from step 5>) · default branch `<default>` at `<short sha>`
+**Status:** <from> → <to>, or not moved: <reason>
 
 **[<KEY or #N>: <title>](<url>)**
 - <what is asked>
@@ -76,4 +83,4 @@ For a key that matches `[A-Z][A-Z0-9]+-\d+`, find the tracker contract with [the
 - <done or acceptance criteria>
 ```
 
-Use no more than five bullets. Give the same output for a new branch and for an existing branch. Stop after the summary.
+Use no more than five bullets. Give the same output for a new branch and for an existing branch, except for the status line. Stop after the summary.
