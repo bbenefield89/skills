@@ -1,6 +1,6 @@
 ---
 name: write-prompt
-description: Writes an agent-ready prompt for any task from current Anthropic prompting guidance, and suggests the model and effort to run it with in Claude Code and in Codex from suggest-model. Use when the user asks to write, create, or generate a prompt for an agent, or wants a task packaged for a subagent or another session. Outputs the prompt only and does not run it.
+description: Writes an agent-ready prompt for any task from current Anthropic prompting guidance. Use when the user asks to write, create, or generate a prompt for an agent, or wants a task packaged for a subagent or another session. Outputs the prompt only and does not run it.
 argument-hint: "Optional: the task, or emphasis for the prompt"
 ---
 
@@ -20,10 +20,8 @@ Agents read the output, not humans. Do not apply ASD-STE100 to the output.
    Record the exact paths, commands, names, and decisions. The executing agent does not see this conversation.
 3. Read [the prompting reference](references/prompting.md).
 4. Ask the clarifying questions. Do this before you write any part of the output.
-5. Get the model and effort. Invoke the `suggest-model` skill one time, with a one-sentence description of the whole task.
-   Keep the Claude Code pick, the Codex pick, and the better fit for the run section. Get the set commands from the catalog of `suggest-model`.
-6. Write the output in the format below. [The example](references/example.md) shows a complete response.
-7. Check the task prompt against the checklist in the prompting reference. Correct each failure.
+5. Write the output in the format below. [The example](references/example.md) shows a complete response.
+6. Check the task prompt against the checklist in the prompting reference. Correct each failure.
 
 ## Clarifying questions
 
@@ -49,7 +47,7 @@ If the material has no gap, continue to the next step without a question.
 ## Output format
 
 Put the complete prompt in one code block with four backticks and the `text` language. Four backticks keep inner code blocks intact.
-Add no other text, except the `**Assumed:**` line and the run section below.
+Add no other text, except the `**Assumed:**` line.
 
 ````text
 <summary>
@@ -70,16 +68,3 @@ Write the summary as a description of the task, not as an instruction. An instru
 - Keep the summary in agreement with the task prompt. It adds no requirement, file, or step that the task prompt does not have.
 
 If you assumed a fact, add one line after the code block: `**Assumed:** <assumption>`.
-
-## Run section
-
-End each response with this section, after the `**Assumed:**` line. The user reads it to set the session before the prompt runs.
-
-```markdown
-**Run with**
-- Claude Code: <model>, <effort> — `/model <alias>`, then `/effort <effort>`
-- Codex: <model>, <effort label> — `/model`, then select <model> and <effort label>
-- Better fit: <Claude Code, Codex, or Either>
-```
-
-If the `suggest-model` skill is not available, omit the run section and add an `**Assumed:**` line that states this.

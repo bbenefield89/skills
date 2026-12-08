@@ -28,7 +28,6 @@ The source list is at the end of this file.
 
 - Instructions to think step by step, to think carefully, or to write reasoning in `<thinking>` tags. The effort setting controls reasoning. Current models can decline requests to show reasoning.
 - Instructions to double-check, to verify again, or to use a subagent to verify. Opus 5.5 already checks its work. These instructions cause too much verification.
-- Exception: if the model is Haiku 5.5 or the effort is low, tell the agent to run one real check, such as a test or a build.
 - Instructions to minimize tool calls, to always search, or to use tools aggressively.
 - Required status updates at a fixed interval, or an instruction to hold all findings for the end.
 - Blocks that forbid Markdown formatting.
