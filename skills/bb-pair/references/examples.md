@@ -1,6 +1,6 @@
 # Examples
 
-Most of these use a ticket named "Prevent a Drop while the claw is above the prize chute" in a Godot game. The pair about defending your own idea comes from a Cebuano language-learning app, and the pair about sealing your own answers comes from a lighting ticket for the same claw-machine game. The bad turns and the reaction to the user's ideas come from real runs. The code walk, the check-in, and the reveal were written to show the shape, so their code names and table rows are illustrative. All of them leave out the status line that starts each reply.
+Most of these use a ticket named "Prevent a Drop while the claw is above the prize chute" in a Godot game. The pair about defending your own idea comes from a Cebuano language-learning app, and the pair about sealing your own answers comes from a lighting ticket for the same claw-machine game. The bad turns and the reaction to the user's ideas come from real runs. The code walk, the check-in, the reveal, and the talk outside the ticket were written to show the shape, so their code names and table rows are illustrative. All of them leave out the status line that starts each reply.
 
 ## Bad: a form instead of a conversation
 
@@ -105,6 +105,20 @@ Fix:
 >
 > Where do you want to go next?
 
+## Good: talk outside the ticket
+
+User: "Greyed out sounds right. Also, the prize counter resets every time the game restarts. Shouldn't that be saved?"
+
+> Greyed out it is: the Drop button dims while the claw is over the chute and comes back the moment the claw leaves. I've noted it.
+>
+> ↪ Outside #182: the counter lives in `PrizeTally` (the node that counts won prizes) and only keeps the count in memory, so it starts at zero on each launch. The game has no save file yet, so saving it starts with where that file lives and what else goes in it.
+>
+> Next is whether the claw can start a Drop while it's still moving into the chute area. What do you picture there?
+
+The user answers the Drop question and goes back and forth on the save file for two more turns, and every part about the save file opens with the same label. When that talk winds down:
+
+> ↪ Outside #182: that save file is a bigger piece than this ticket. Do you want to widen #182 to take in saving the counter, which changes what the ticket asks for, or keep it as a follow-up for later? I lean toward a follow-up, since the Drop fix doesn't need it.
+
 ## Good: handoff shape (shortened)
 
 > SP-182 handoff: Prevent a Drop while the claw is above the prize chute
@@ -125,5 +139,7 @@ Fix:
 > Open risks: ...
 >
 > Checks: ...
+>
+> Follow-ups: saving the prize counter between launches. Run `create-ticket` for it when you're ready.
 >
 > Next step: run `ticket-to-tasks`.

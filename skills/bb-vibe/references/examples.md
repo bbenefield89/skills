@@ -80,6 +80,18 @@ User: "Stack, but I want it to feel a bit heavier when it lands."
 >
 > I'd go with yours, kept quick: a short thud and a tiny squash, over in about a tenth of a second, so it feels heavy without slowing you down. The tune can come back as its own point later. Which way are you leaning?
 
+## Good: talk outside the landing
+
+The agreed scope is how a landing looks and sounds. After the reveal above, the user says: "Yours, kept quick. Also, I keep thinking the background should change as the tower gets taller."
+
+> Quick and heavy it is: a short thud and a tiny squash, over in about a tenth of a second. I've noted it.
+>
+> ↪ Outside the landing: your mockup has one pastel background now, so the change could be a slow shift as the tower climbs, from a pale morning blue near the ground to a dusk pink up high. That would also give you a sense of height without a counter on screen.
+
+The reply then asks the next open point about the landing, in the Question and Options shape. The user talks about the background for two more turns, and every part about it opens with the same label. When that talk winds down:
+
+> ↪ Outside the landing: the shifting background is a bigger piece than the landing. Do you want to widen this session to take it in, or keep it for later as its own `/bb-vibe` run? I lean toward later, since it doesn't change how a landing feels.
+
 ## Good: check-in
 
 > Where we are. Still open:

@@ -41,7 +41,7 @@ The parts below are for you. The user sees a conversation, never the parts.
 Skip a part that the ticket or the conversation already settles, and say in one sentence what you skipped and why. Go back to an earlier part when a later one breaks it, for example when an edge case breaks the chosen approach. A small ticket can end after the solution.
 
 1. **Prep.** Read the ticket, its parent and related issues, the repository instructions, architecture documents, decision records, glossary, and the code and tests that the ticket touches. Form real opinions and real options of your own. Keep this work to yourself: it feeds the answers you seal before each real decision.
-2. **Shared reading.** In one or two sentences, say what you think the ticket asks for and why, and ask whether the user reads it the same way. Agree on the scope and on what done looks like. If the ticket asks for the wrong thing, say so: changing the ticket is a real decision. Done when the user agrees with the reading.
+2. **Shared reading.** In one or two sentences, say what you think the ticket asks for and why, and ask whether the user reads it the same way. Agree on the scope and on what done looks like. The agreed reading is the scope for the rest of the session. If the ticket asks for the wrong thing, say so: changing the ticket is a real decision. Done when the user agrees with the reading.
 3. **Code walk.** Give a short tour of the code where the change will land: the scenes, nodes, scripts, and data involved, how they work today, and anything surprising. Offer to go deeper. Done when the user knows enough about the code to suggest ideas.
 4. **Solution.** Choose the high-level approach as a real decision: ask how the user pictures solving it before you show anything of yours. Compare the options by cost, work now, problems later, and fit with the existing code. Ideas can combine. Keep the ticket's "what" and choose the "how" inside it. Propose a change to the "what" only for a significant reason, and say clearly that it changes the ticket. Done when the approach is chosen.
 5. **Open points.** Settle the details and the architecture of the chosen approach together: edge and failure cases, how it feels, who owns which state and behavior, files, data and persistence, and build or CI changes the ticket touches. Settle what a thing does before who owns it. Before the first ownership point, read [the architecture lens](references/architecture.md). Done when the open-points list is empty.
@@ -53,15 +53,17 @@ Skip a part that the ticket or the conversation already settles, and say in one 
 
 Keep a list of **open points**: the decisions still to settle whose dependencies are settled. Add points as the session uncovers them. Park a point that the user excludes, and bring it back only when the user does.
 
+The user can take the talk outside the scope whenever they like, and you go with them; How to talk says how to mark it. When a side topic winds down, or at the next check-in at the latest, ask once whether to widen the scope to take it in or to keep it as a follow-up for later, and give your lean in one clause. The choice is the user's. Ask it as one plain question, without sealed answers or a table: the user raised the topic, and the question is only where the work goes. Widening the scope changes the ticket's "what", so say that it does, and widen it only on the user's yes. If the user puts the choice off, carry the side topic into the next check-in, and from there into the handoff.
+
 Check in at natural breaks: after the solution, after a few points settle, and when the user asks. A check-in has three short parts:
 
-- The open points, one plain line each.
+- The open points, one plain line each, and any side topic still waiting for its choice.
 - The quiet decisions since the last check-in, one line each with its reason.
-- A question about where to go next. The user can pick a point, raise their own, or say "you pick".
+- A question about where to go next. The user can pick a point, raise their own, or say "you pick". When a side topic is waiting, ask its choice here instead, and ask where to go next in the turn after.
 
 ## Notes file
 
-Before the first turn, create a uniquely named Markdown notes file in the operating system's temporary directory, outside the repository. Record the agreed reading, the scope and parked points, the open points, the sealed answers for each real decision, each real decision with whose idea won, and each quiet decision with its reason. Update it as things settle, and reread it before each check-in and before the handoff. Leave a sealed entry as it is once its question is out, and put later thinking on a new line, so the record shows what you had before the user answered. If the file cannot be created or updated, tell the user and keep the rest of the record in the conversation. Still form your answers before each question, and say in the reveal that they weren't sealed.
+Before the first turn, create a uniquely named Markdown notes file in the operating system's temporary directory, outside the repository. Record the agreed reading, the scope and parked points, each side topic outside the scope with its outcome (scope widened, kept for later, or still undecided), the open points, the sealed answers for each real decision, each real decision with whose idea won, and each quiet decision with its reason. Update it as things settle, and reread it before each check-in and before the handoff. Leave a sealed entry as it is once its question is out, and put later thinking on a new line, so the record shows what you had before the user answered. If the file cannot be created or updated, tell the user and keep the rest of the record in the conversation. Still form your answers before each question, and say in the reveal that they weren't sealed.
 
 ## Records
 
@@ -69,8 +71,9 @@ The first time a decision needs a record or a term needs a definition, call the 
 
 ## How to talk
 
-- Start every reply in the session with a status line, so the user can see they're in a pairing session and how far along it is: `🤝 **bb-pair · #182 · 3 open points left**`, with the ticket's number and "1 open point" when one is left. Count the open points in the notes file. Leave the count out until the open points exist, as in the first turn.
+- Start every reply in the session with a status line, so the user can see they're in a pairing session and how far along it is: `🤝 **bb-pair · #182 Prevent a Drop while the claw is… · 3 open points left**`, with the ticket's number and title, and "1 open point" when one is left. Use the ticket's own words for the title. When it runs past about 40 characters, cut it at a word boundary and add "…". With no ticket, put a few words that name the problem in place of the number and title. Count the open points in the notes file. Leave the count out until the open points exist, as in the first turn.
 - One thing per turn: say or ask one thing, then wait.
+- When part of a reply goes outside the scope, open that part with `↪ Outside #182:` (with no ticket, the few words from the status line) and leave the rest of the reply unlabeled. Label every such part, in every reply where one appears. Then talk about it as fully as anything in scope: the label marks where the part sits, and the reply carries no warning and no turn back to the ticket. A labeled part answers something the user raised, so it sits beside the turn's one thing rather than counting as a second.
 - After the status line, turns read as conversation, with no step names, numbers, or headers. Check-ins and the handoff can use short lists, and the reveal after a real decision uses its table.
 - Name code by its exact identifier in backticks, with a few words on what it is the first time it comes up. Say so when a thing is planned and not yet in the code.
 - Say the plain thing instead of a label you made up during the session.
@@ -82,7 +85,7 @@ See [examples](references/examples.md) for good and bad turns.
 
 Write the handoff in the conversation, not in a file or a ticket comment:
 
-- The ticket, the agreed reading, the scope, and the parked points.
+- The ticket, the agreed reading, the scope, and the parked points. When the scope was widened, say what was added and that it changes the ticket.
 - For each real decision: the chosen option and whose idea it was, why it won, its costs, and each rejected option with whose idea it was and why it lost.
 - **Decided without asking:** each quiet decision with its reason. Invite vetoes once more.
 - The ownership rules and invariants that the implementation must keep, with the evidence for each preserved pattern.
@@ -90,5 +93,6 @@ Write the handoff in the conversation, not in a file or a ticket comment:
 - The agreed checks.
 - The decision records and glossary entries written.
 - Notes for implementation: tests that must keep passing, and local details left to `deliver`.
+- **Follow-ups:** each side topic kept for later, and each one still undecided, one line each. Suggest running `create-ticket` for each, so the work has a ticket of its own.
 
 End by naming `ticket-to-tasks` as the next step. It can take this handoff into its Implementation Decisions section. Tasks and implementation are later steps, so the session ends here.
