@@ -1,6 +1,6 @@
 ---
 name: post-review-findings
-description: Post code-review findings to an Azure DevOps PR as threads anchored on the code each finding addresses, with Low threads marked optional and self-resolvable. Use after a dry-run `/code-review` when the user says "post the findings", "post the HIGH/MEDIUM/LOW against the PR", or similar.
+description: Post code-review findings to an Azure DevOps PR as threads anchored on the code each finding addresses, with Low threads marked optional and self-resolvable. Posts only findings that `/feedback-triage` locked in as Fix, when the conversation has triage outcomes. Use after a dry-run `/code-review` and `/feedback-triage` when the user says "post the findings", "post the HIGH/MEDIUM/LOW against the PR", or similar.
 ---
 
 # Post review findings
@@ -16,8 +16,9 @@ If the shared skill or profile is unavailable, state that limit in the response.
 ## What this skill does
 
 A dry-run `/code-review` produced High, Med, and Low findings in this
-conversation. This skill posts each finding to the PR as one Azure DevOps
-thread, anchored on the lines it addresses. It never edits code, votes, or
+conversation. A `/feedback-triage` run can then lock in each finding as Fix,
+Do Not Fix, or Defer. This skill posts each finding selected in step 1 to the
+PR as one Azure DevOps thread, anchored on the lines it addresses. It never edits code, votes, or
 changes existing threads.
 
 ## 1. Gather the findings
@@ -25,8 +26,19 @@ changes existing threads.
 1. Use the findings from the latest `/code-review` run in this conversation.
 2. If none, ask for a path or paste.
 
-Post every High, Med, and Low finding unless the user narrows the set. Leave
-coverage notes and verification limits out of threads.
+3. Look for `/feedback-triage` outcomes for these findings in this
+   conversation. Use the latest outcome for each finding.
+
+Select the findings to post:
+
+- If the conversation has triage outcomes, select only the findings with the
+  outcome Fix. Leave out the findings with the outcome Do Not Fix or Defer.
+  Do not post them, and do not show them in the tables in steps 4 and 6.
+- If the conversation has no triage outcomes, select every High, Med, and Low
+  finding.
+
+The user can narrow the set further. Leave coverage notes and verification
+limits out of threads. Steps 3 to 6 apply only to the selected findings.
 
 ## 2. Identify the PR and pin the commit
 

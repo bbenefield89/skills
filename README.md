@@ -14,7 +14,7 @@ This repository maintains the replacement for the previous installed `code-revie
 Install it with `asd-ste100` and `engineering-principles` for shared writing and design guidance.
 
 Use `post-review-findings` after a dry-run `code-review` to post its High, Med, and Low findings to an Azure DevOps PR as anchored threads.
-Low threads are marked optional and self-resolvable. Install it with `asd-ste100` for its shared writing guidance.
+After a `feedback-triage` run, it posts only the findings triaged as Fix. Low threads are marked optional and self-resolvable. Install it with `asd-ste100` for its shared writing guidance.
 
 Example install shape:
 
