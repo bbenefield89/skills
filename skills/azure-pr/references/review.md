@@ -106,23 +106,56 @@ not in PR Code Review, plan the vote only.
 
 ## 3. Preview
 
-Show one preview:
+Show one preview in the line format from [SKILL.md](../SKILL.md). Show these
+lines in this order. Show a line only when it applies:
 
-- The PR number, title, and author.
-- The vote.
-- The user's rank on the PR: the current rank (required or optional), which the
-  vote keeps. If the user is not a reviewer yet, show "not a reviewer yet" and
-  ask the user which rank to use, required or optional. Recommend optional,
-  because a vote from the Azure DevOps web UI adds a new reviewer as optional.
-  Use the `AskUserQuestion` tool if it is available. Otherwise ask in plain
-  text. Ask this question with `--yes` too, because it has no default. Ask it
-  with the preview, before any write.
-- Each required reviewer and the reviewer's current vote.
-- For `approve`, each open thread of the user that step 4 resolves: the thread
-  ID, the file path or "general comment", and the first line of the first
-  comment. If there are none, show "No open threads of the user".
-- The Jira write: the transition, if any, and the new assignee. Or the reason
-  that the skill skips the Jira write.
+1. The vote: `PR <id>  vote: <current vote> → <new vote>`. Use the vote names
+   Approve (10), Approve with suggestions (5), Wait for author (-5), and
+   Reject (-10). Use `none` when the user has no vote yet.
+2. For `approve`, one line for each open thread of the user that step 4
+   resolves: `Thread <id>: active → resolved`. Use `pending` in place of
+   `active` for a pending thread.
+3. The Jira write from step 2:
+   - A transition: `<KEY>  <current status> → <new status>`.
+   - The assignee: `<KEY>  assignee: <current> → <new>`. Write `you` for the
+     user. Add `(next required reviewer)` when the new assignee is a pending
+     reviewer.
+   - A skip: `<KEY>  Jira: skipped (<reason>)`.
+4. If the user is not a reviewer yet: `You are not a reviewer yet. Required or
+   optional?`. Recommend optional, because a vote from the Azure DevOps web UI
+   adds a new reviewer as optional. Use the `AskUserQuestion` tool if it is
+   available. Otherwise ask in plain text. Ask this question with `--yes` too,
+   because it has no default. Ask it with the preview, before any write. When
+   the user is already a reviewer, the vote keeps the current rank.
+5. The approval question: `Approve?`.
+
+A normal `approve`:
+
+```text
+PR 5242  vote: Wait for author → Approve
+FACS-1223  PR Code Review → Code Review Pass
+FACS-1223  assignee: you → Ben Pula
+Approve?
+```
+
+An `approve` with threads, a hand-off, and the rank question:
+
+```text
+PR 5310  vote: none → Approve
+Thread 87529: active → resolved
+Thread 87530: active → resolved
+FACS-1240  assignee: you → Diellza Kosumi (next required reviewer)
+You are not a reviewer yet. Required or optional?
+Approve?
+```
+
+A `wait` with a skipped Jira write:
+
+```text
+PR 5288  vote: Approve with suggestions → Wait for author
+FACS-1199  Jira: skipped (ticket is In Development, not PR Code Review)
+Approve?
+```
 
 Wait for approval as [SKILL.md](../SKILL.md) describes.
 

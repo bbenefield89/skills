@@ -12,6 +12,12 @@ Before you write user-facing prose, PR titles, or PR descriptions, read and
 apply [the shared ASD-STE100 skill](../asd-ste100/SKILL.md). Preserve this
 skill's required output contract.
 
+The preview and the report use a fixed line format. Write one short line for
+each write, in the form `<item>  <field>: <from> → <to>`. Do not add an intro
+sentence, a table, or an explanation. ASD-STE100 does not change these lines
+into full sentences. It applies to the PR title, the PR description, and other
+prose.
+
 If the shared skill or profile is unavailable, state that limit in the response.
 
 ## What this skill does
@@ -78,15 +84,24 @@ you plan any Jira write.
 
 ## Report
 
-After the writes, read back each changed item and report:
+After the writes, read back each changed item. Show the lines from the preview
+again, without the approval question and the PR description. Add the result
+to the end of each line:
 
-- The PR link and the PR state that Azure DevOps returned.
-- Each reviewer and the reviewer's required or optional state and vote. For
-  review mode, show the user's rank and vote.
-- For an `approve` vote, each thread that the skill resolved: the thread ID,
-  the file path or "general comment", and the status that Azure DevOps
-  returned.
-- The Jira ticket link, its new status, and its new assignee.
-- Each skipped or failed step and the manual action that the user must do.
+- `(done)` when the readback confirms the write.
+- `(failed: <short error>, <manual action>)` when the write failed or the
+  readback does not match the plan.
+- `(skipped: <reason>)` when the skill did not do the write.
+
+In create mode, put the new PR ID and the PR state from Azure DevOps in the PR
+line. After the lines, show the PR link and the Jira ticket link.
 
 Report a write as done only after the readback confirms it.
+
+```text
+PR 5242  vote: Wait for author → Approve (done)
+FACS-1223  PR Code Review → Code Review Pass (done)
+FACS-1223  assignee: you → Ben Pula (failed: 403, assign it in Jira by hand)
+https://dev.azure.com/RevCycleDevOps/CorroComplete/_git/Fsi/pullrequest/5242
+https://corrocomplete.atlassian.net/browse/FACS-1223
+```

@@ -85,9 +85,9 @@ first. Give it to the reviewer who will probably start the review sooner:
   ticket load that will delay this review.
 
 Put the first reviewer first in the required-reviewer list. In the preview, show
-each candidate's calendar state, review load, and ticket load in the current
-sprint. Give the reason for each pick and for the ticket order in one line
-each.
+one line for each picked reviewer: the calendar state, the review load, the
+ticket load in the current sprint, and the reason for the pick or for the
+ticket order. Show only the picked reviewers.
 
 ## 4. Check for an existing PR
 
@@ -134,14 +134,43 @@ State only test results that ran. Write unrun checks as open checkbox items.
 
 ## 7. Preview
 
-Show one preview:
+Show one preview in the line format from [SKILL.md](../SKILL.md). Show these
+lines in this order. Show a line only when it applies:
 
-- Repository, source branch, and target branch.
-- Title and full description.
-- Required reviewers and optional reviewers, with emails.
-- Draft or published.
-- The Jira write: the transition, and the new assignee.
-- Each warning from the steps above.
+1. The PR: `PR: <repo> <branch> → <target> (new, <draft or published>)`. For
+   a reused PR from step 4: `PR <id>: <repo> <branch> → <target> (existing,
+   reviewers added)`.
+2. One line for each reviewer, in the required-reviewer order:
+   - A picked reviewer from step 3: `<name> (<region>): <calendar state>,
+     <n> reviews, <n> tickets this sprint. <reason>`.
+   - A reviewer that the user named: `<name> (<required or optional>)`.
+3. The Jira write:
+   - The transition: `<KEY>  In Development → PR Code Review`. Show no line
+     when the ticket is already in PR Code Review.
+   - The assignee: `<KEY>  assignee: <current> → <first required reviewer>`.
+     Write `you` for the user.
+4. One `Warning: <text>` line for each warning from the steps above: the
+   minimum-reviewer policy, uncommitted changes, and the user removed from the
+   reviewer list.
+5. For a new PR, an empty line, then `Title: <title>`, then the full
+   description. The user reads the description before it posts.
+6. An empty line, then the approval question: `Approve?`.
+
+A new PR with picked reviewers:
+
+```text
+PR: Fsi FACS-1223 → main (new, published)
+Raymond Wu (US): free, 1 review, 2 tickets this sprint. First: US morning.
+Diellza Kosumi (Kosovo): free, 0 reviews, 3 tickets this sprint.
+FACS-1223  In Development → PR Code Review
+FACS-1223  assignee: you → Raymond Wu
+Warning: 3 uncommitted files stay out of the PR.
+
+Title: FACS-1223: [CAPI] Give code mappings their own module
+<full PR description>
+
+Approve?
+```
 
 Wait for approval as [SKILL.md](../SKILL.md) describes.
 
