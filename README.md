@@ -16,6 +16,9 @@ Install it with `asd-ste100` and `engineering-principles` for shared writing and
 Use `post-review-findings` after a dry-run `code-review` to post its High, Med, and Low findings to an Azure DevOps PR as anchored threads.
 After a `feedback-triage` run, it posts only the findings triaged as Fix. Low threads are marked optional and self-resolvable. Install it with `asd-ste100` for its shared writing guidance.
 
+Use `ignite-release` to prepare an IGNiTE production release, from a per-repo preview artifact to the CAB email drafts.
+It needs the `cab` and `release-notes` skills, and it asks before each change. Install it with `asd-ste100` for its shared writing guidance.
+
 Example install shape:
 
 ```bash

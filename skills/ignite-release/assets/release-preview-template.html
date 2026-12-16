@@ -1,0 +1,117 @@
+<title>__TITLE__</title>
+<meta name="claude:search" content="__DESCRIPTION__">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* IGNiTE release preview template, used by the ignite-release skill.
+   A release train board: each repo a track of tickets in merge order, the cut drawn across it.
+   Emerald = Deploy to Production or Done. Pale pink = not ready. Night ground #04140d.
+   All content comes from the JSON in #release-data. The skill fills the three double-underscore placeholders. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0a0a0a,#eef5f1);--mute:light-dark(#555c58,#9fb3a9);--rule:light-dark(#e3e6e4,#1d3a2d);--go:light-dark(#00a86b,#22c58a);--goink:light-dark(#ffffff,#03170e);--wait:light-dark(#ffd6e0,#5a2a37);--waitink:light-dark(#5b1026,#ffd6e0);--panel:light-dark(#f4f8f6,#0a2218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;max-width:22ch}
+h2{font-weight:800;font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 6px}
+h3{font-weight:700;font-size:17px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:18px;max-width:64ch}
+.meta{color:var(--mute);font-size:14px;margin-top:8px}
+.top{display:grid;gap:24px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:12px}
+.fig1{border-top:3px solid var(--ink);padding-top:8px}
+.fig1 b{display:block;font-size:30px;font-weight:800;line-height:1.1;white-space:nowrap}
+.fig1 span{font-size:14px;color:var(--mute)}
+.board{background:var(--panel);border-block:1px solid var(--rule)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin-bottom:18px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.track{display:grid;grid-template-columns:200px minmax(0,1fr) 110px;gap:16px;align-items:center;padding-block:14px;border-top:1px solid var(--rule)}
+.track:first-of-type{border-top:0}
+.tname b{display:block;font-weight:800}
+.tname span{font-size:13px;color:var(--mute)}
+.rail{display:flex;flex-wrap:wrap;gap:6px;align-items:center;position:relative}
+.chip{font-size:13px;font-weight:700;padding:7px 9px;border-radius:4px;white-space:nowrap;background:var(--go);color:var(--goink)}
+.chip.w{background:var(--wait);color:var(--waitink)}
+.chip.key{outline:3px solid var(--ink);outline-offset:2px}
+.chip.new{box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--ink) 45%,transparent)}
+.cut{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--ink);padding-inline:4px;border-left:3px solid var(--ink);height:34px}
+.empty{font-size:14px;color:var(--mute)}
+.ver{text-align:right;font-weight:800;font-size:20px;white-space:nowrap}
+.ver small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.repos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px}
+.repo .base{font-size:14px;color:var(--mute);margin-bottom:10px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:6px 8px}
+td{border-bottom:1px solid var(--rule);padding:7px 8px;vertical-align:top}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.st{display:inline-block;font-size:12px;font-weight:700;padding:2px 7px;border-radius:3px;background:var(--go);color:var(--goink);white-space:nowrap}
+.st.w{background:var(--wait);color:var(--waitink)}
+.mark{font-weight:800;white-space:nowrap}
+.note{font-size:14px;margin-top:10px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+ul{margin:0;padding-left:18px}
+li{margin-bottom:8px}
+@media(max-width:900px){.top{grid-template-columns:1fr}.repos{grid-template-columns:1fr}.cols{grid-template-columns:1fr}}
+@media(max-width:600px){.track{grid-template-columns:1fr;gap:8px}.ver{text-align:left}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:500}}
+</style>
+
+<section class="band"><div class="wrap top">
+  <div>
+    <h1 id="headline"></h1>
+    <p class="lede" id="lede"></p>
+    <p class="meta" id="snapshot"></p>
+  </div>
+  <div class="figs" id="figures"></div>
+</div></section>
+
+<section class="band board"><div class="wrap">
+  <h2>What each repo would ship, oldest merge on the left</h2>
+  <div class="legend"><span><i style="background:var(--go)"></i>Deploy to Production or Done</span><span><i style="background:var(--wait)"></i>Not ready yet (for example Ready for QA or Code Review Pass)</span><span><b style="color:var(--ink)">|</b> proposed cut: everything left of it ships</span></div>
+  <div id="tracks"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Tickets since production, by repo</h2>
+  <p class="meta" style="margin-bottom:24px">Newest first. Rows marked waits stay out of this release. BLOCKS marks a ticket at or below the cut that is not ready.</p>
+  <div class="repos" id="repos"></div>
+</div></section>
+
+<section class="band board"><div class="wrap cols">
+  <div id="blockers"></div>
+  <div id="changes"></div>
+  <div id="unknowns"></div>
+</div></section>
+
+<script type="application/json" id="release-data">__RELEASE_DATA__</script>
+<script>{
+const D=JSON.parse(document.getElementById('release-data').textContent);
+const READY=['Deploy to Production','Done'];
+const ready=s=>READY.includes(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=a=>(a&&a.length)?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+const $=id=>document.getElementById(id);
+$('headline').textContent=D.headline||'';
+$('lede').textContent=D.lede||'';
+$('snapshot').textContent=D.snapshot||'';
+$('figures').innerHTML=(D.figures||[]).map(f=>`<div class="fig1"><b>${esc(f.value)}</b><span>${esc(f.label)}</span></div>`).join('');
+const repos=D.repos||[];
+$('tracks').innerHTML=repos.map(r=>{
+ const hl=r.highlight||[];const t=r.tickets||[];
+ let chips=t.map(x=>`<span class="chip${ready(x.status)?'':' w'}${hl.includes(x.key)?' key':''}${x.isNew?' new':''}" title="${esc(x.status)}">${esc(x.key)}</span>${x.key===r.cut?'<span class="cut">CUT</span>':''}`).join('');
+ if(!t.length)chips='<span class="empty">No merges since production</span>';
+ return `<div class="track"><div class="tname"><b>${esc(r.name)}</b><span>${esc(r.sub)} · from ${esc(r.base)}</span></div><div class="rail">${chips}</div><div class="ver">${esc(r.version)}<small>${esc(r.versionNote)}</small></div></div>`}).join('');
+$('repos').innerHTML=repos.map(r=>{
+ const t=r.tickets||[];const ci=t.findIndex(x=>x.key===r.cut);
+ const rows=t.map((x,i)=>{let m='';if(x.key===r.cut)m=ready(x.status)?'CUT':'CUT · BLOCKS';else if(ci>=0&&i<ci&&!ready(x.status))m='BLOCKS';else if(ci>=0&&i>ci)m='waits';return [x,m]}).reverse();
+ const table=t.length?`<div class="scroll"><table class="stack"><thead><tr><th>Ticket</th><th>Status</th><th>Merged</th><th>Summary</th><th>Cut</th></tr></thead><tbody>${rows.map(([x,m])=>`<tr><td data-l="Ticket" class="n"><b>${esc(x.key)}</b>${x.isNew?' <small style="color:var(--mute)">new</small>':''}</td><td data-l="Status"><span class="st${ready(x.status)?'':' w'}">${esc(x.status)}</span></td><td data-l="Merged" class="n">${esc(x.merged)}</td><td data-l="Summary">${esc(x.summary)}</td><td data-l="Cut" class="mark"${m==='waits'?' style="color:var(--mute);font-weight:500"':''}>${esc(m)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Nothing merged since production.</p>';
+ return `<article class="repo"><h2>${esc(r.name)}</h2><p class="base"><b>Base ${esc(r.base)}.</b> ${esc(r.evidence)}</p>${table}<p class="note"><b>Next version: ${esc(r.version)}.</b> ${esc(r.why)}</p><p class="note"><b>Jira version:</b> ${esc(r.jira)}</p></article>`}).join('');
+const b=D.blockers||{};
+$('blockers').innerHTML=`<h2>${esc(b.title||'Blockers')}</h2>${b.body?`<p>${esc(b.body)}</p>`:''}${(b.moveUp&&b.moveUp.length)?`<h3 style="margin-top:18px">To move a cut up</h3>${list(b.moveUp)}`:''}`;
+const c=D.changes;
+$('changes').innerHTML=`${(c&&c.items&&c.items.length)?`<h2>${esc(c.title||'Since the last preview')}</h2>${list(c.items)}`:''}<h3 style="margin-top:18px">Cross-repo ties and hotfixes</h3><p>${esc(D.ties||'None found.')}</p>`;
+$('unknowns').innerHTML=`<h2>Unknowns</h2>${(D.unknowns&&D.unknowns.length)?list(D.unknowns):'<p>None.</p>'}`;
+}</script>

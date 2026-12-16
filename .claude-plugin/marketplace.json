@@ -45,6 +45,7 @@
         "./skills/fsi-parallel-stack",
         "./skills/fsi-smoke-test",
         "./skills/feedback-triage",
+        "./skills/ignite-release",
         "./skills/log-hours",
         "./skills/post-review-findings",
         "./skills/pr-response-review",
