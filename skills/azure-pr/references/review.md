@@ -106,54 +106,66 @@ not in PR Code Review, plan the vote only.
 
 ## 3. Preview
 
-Show one preview in the line format from [SKILL.md](../SKILL.md). Show these
-lines in this order. Show a line only when it applies:
+Show one preview in the table format from [SKILL.md](../SKILL.md). Show these
+rows in this order. Show a row only when it applies:
 
-1. The vote: `PR <id>  vote: <current vote> → <new vote>`. Use the vote names
+1. `PR <id> vote`: from the current vote to the new vote. Use the vote names
    Approve (10), Approve with suggestions (5), Wait for author (-5), and
    Reject (-10). Use `none` when the user has no vote yet.
-2. For `approve`, one line for each open thread of the user that step 4
-   resolves: `Thread <id>: active → resolved`. Use `pending` in place of
-   `active` for a pending thread.
+2. For `approve`, one row for each open thread of the user that step 4
+   resolves. `Thread <id>`: from `active` or `pending` to `resolved`.
 3. The Jira write from step 2:
-   - A transition: `<KEY>  <current status> → <new status>`.
-   - The assignee: `<KEY>  assignee: <current> → <new>`. Write `you` for the
-     user. Add `(next required reviewer)` when the new assignee is a pending
-     reviewer.
-   - A skip: `<KEY>  Jira: skipped (<reason>)`.
-4. If the user is not a reviewer yet: `You are not a reviewer yet. Required or
+   - `Jira status`: from the current status to the new status.
+   - `Jira assignee`: from the current assignee to the new assignee. Write
+     `you` for the user. Add `(next required reviewer)` when the new assignee
+     is a pending reviewer.
+
+After the table, show these lines in this order. Show a line only when it
+applies:
+
+1. A skipped Jira write: `⚠ Jira skipped: <reason>`.
+2. If the user is not a reviewer yet: `You are not a reviewer yet. Required or
    optional?`. Recommend optional, because a vote from the Azure DevOps web UI
    adds a new reviewer as optional. Use the `AskUserQuestion` tool if it is
    available. Otherwise ask in plain text. Ask this question with `--yes` too,
    because it has no default. Ask it with the preview, before any write. When
    the user is already a reviewer, the vote keeps the current rank.
-5. The approval question: `Approve?`.
+3. The approval question: `Approve?`.
 
 A normal `approve`:
 
-```text
-PR 5242  vote: Wait for author → Approve
-FACS-1223  PR Code Review → Code Review Pass
-FACS-1223  assignee: you → Ben Pula
+```markdown
+| What | From | To |
+|---|---|---|
+| PR 5242 vote | Wait for author | Approve |
+| Jira status | PR Code Review | Code Review Pass |
+| Jira assignee | you | Ben Pula |
+
 Approve?
 ```
 
 An `approve` with threads, a hand-off, and the rank question:
 
-```text
-PR 5310  vote: none → Approve
-Thread 87529: active → resolved
-Thread 87530: active → resolved
-FACS-1240  assignee: you → Diellza Kosumi (next required reviewer)
+```markdown
+| What | From | To |
+|---|---|---|
+| PR 5310 vote | none | Approve |
+| Thread 87529 | active | resolved |
+| Thread 87530 | active | resolved |
+| Jira assignee | you | Diellza Kosumi (next required reviewer) |
+
 You are not a reviewer yet. Required or optional?
 Approve?
 ```
 
 A `wait` with a skipped Jira write:
 
-```text
-PR 5288  vote: Approve with suggestions → Wait for author
-FACS-1199  Jira: skipped (ticket is In Development, not PR Code Review)
+```markdown
+| What | From | To |
+|---|---|---|
+| PR 5288 vote | Approve with suggestions | Wait for author |
+
+⚠ Jira skipped: FACS-1199 is In Development, not PR Code Review.
 Approve?
 ```
 

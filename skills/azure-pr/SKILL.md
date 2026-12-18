@@ -12,11 +12,18 @@ Before you write user-facing prose, PR titles, or PR descriptions, read and
 apply [the shared ASD-STE100 skill](../asd-ste100/SKILL.md). Preserve this
 skill's required output contract.
 
-The preview and the report use a fixed line format. Write one short line for
-each write, in the form `<item>  <field>: <from> → <to>`. Do not add an intro
-sentence, a table, or an explanation. ASD-STE100 does not change these lines
-into full sentences. It applies to the PR title, the PR description, and other
-prose.
+The preview and the report use one fixed format: a Markdown table with the
+columns `What`, `From`, and `To`. Each row is one write. Write `—` in `From`
+when nothing exists before the write. After the table, put an empty line. Then
+show these lines in this order:
+
+1. One `⚠ <text>` line for each warning and for each skipped write.
+2. Each question for the user.
+3. The approval question: `Approve?`.
+
+Show only the table and these lines. ASD-STE100 does not change them into full
+sentences. ASD-STE100 applies to the PR title, the PR description, and the
+prose of this skill.
 
 If the shared skill or profile is unavailable, state that limit in the response.
 
@@ -84,24 +91,28 @@ you plan any Jira write.
 
 ## Report
 
-After the writes, read back each changed item. Show the lines from the preview
-again, without the approval question and the PR description. Add the result
-to the end of each line:
+After the writes, read back each changed item. Show the table from the preview
+again with a fourth column, `Result`. Put one of these values in each row:
 
-- `(done)` when the readback confirms the write.
-- `(failed: <short error>, <manual action>)` when the write failed or the
+- `done` when the readback confirms the write.
+- `failed: <short error>, <manual action>` when the write failed or the
   readback does not match the plan.
-- `(skipped: <reason>)` when the skill did not do the write.
+- `skipped: <reason>` when the skill did not do the write.
 
-In create mode, put the new PR ID and the PR state from Azure DevOps in the PR
-line. After the lines, show the PR link and the Jira ticket link.
+In create mode, write the new PR ID and the PR state from Azure DevOps in the
+`To` cell of the `PR` row. After the table, put an empty line. Then show the
+`⚠` line of each skipped write from the preview, the PR link, and the Jira
+ticket link. The report has no approval question.
 
 Report a write as done only after the readback confirms it.
 
-```text
-PR 5242  vote: Wait for author → Approve (done)
-FACS-1223  PR Code Review → Code Review Pass (done)
-FACS-1223  assignee: you → Ben Pula (failed: 403, assign it in Jira by hand)
+```markdown
+| What | From | To | Result |
+|---|---|---|---|
+| PR 5242 vote | Wait for author | Approve | done |
+| Jira status | PR Code Review | Code Review Pass | done |
+| Jira assignee | you | Ben Pula | failed: 403, assign it in Jira by hand |
+
 https://dev.azure.com/RevCycleDevOps/CorroComplete/_git/Fsi/pullrequest/5242
 https://corrocomplete.atlassian.net/browse/FACS-1223
 ```

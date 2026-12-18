@@ -84,10 +84,10 @@ first. Give it to the reviewer who will probably start the review sooner:
 - Prefer the Kosovo reviewer when the US reviewer has a heavy review load or
   ticket load that will delay this review.
 
-Put the first reviewer first in the required-reviewer list. In the preview, show
-one line for each picked reviewer: the calendar state, the review load, the
-ticket load in the current sprint, and the reason for the pick or for the
-ticket order. Show only the picked reviewers.
+Put the first reviewer first in the required-reviewer list. The preview shows
+only the names of the picked reviewers, with `(first)` on the first reviewer.
+The calendar state, the review load, the ticket load, and the ticket order
+decide the pick. The preview does not show them.
 
 ## 4. Check for an existing PR
 
@@ -134,41 +134,38 @@ State only test results that ran. Write unrun checks as open checkbox items.
 
 ## 7. Preview
 
-Show one preview in the line format from [SKILL.md](../SKILL.md). Show these
-lines in this order. Show a line only when it applies:
+Show one preview in the table format from [SKILL.md](../SKILL.md). Show these
+rows in this order. Show a row only when it applies:
 
-1. The PR: `PR: <repo> <branch> → <target> (new, <draft or published>)`. For
-   a reused PR from step 4: `PR <id>: <repo> <branch> → <target> (existing,
-   reviewers added)`.
-2. One line for each reviewer, in the required-reviewer order:
-   - A picked reviewer from step 3: `<name> (<region>): <calendar state>,
-     <n> reviews, <n> tickets this sprint. <reason>`.
-   - A reviewer that the user named: `<name> (<required or optional>)`.
-3. The Jira write:
-   - The transition: `<KEY>  In Development → PR Code Review`. Show no line
-     when the ticket is already in PR Code Review.
-   - The assignee: `<KEY>  assignee: <current> → <first required reviewer>`.
-     Write `you` for the user.
-4. One `Warning: <text>` line for each warning from the steps above: the
+1. `PR`: for a new PR, from `—` to `<branch> → <target> (new, <draft or
+   published>)`. For a reused PR from step 4, `PR <id>`: from
+   `<branch> → <target>` to `existing, reviewers added`.
+2. `Reviewers`: from `—` to the reviewer names in the required-reviewer order.
+   For a reused PR, `From` lists the current reviewers. Add `(first)` to the
+   first required reviewer. Add `(optional)` to each optional reviewer.
+3. `Jira status`: from `In Development` to `PR Code Review`. Show no row when
+   the ticket is already in PR Code Review.
+4. `Jira assignee`: from the current assignee to the first required reviewer.
+   Write `you` for the user.
+
+After the table, show these lines in this order:
+
+1. One `⚠ <text>` line for each warning from the steps above: the
    minimum-reviewer policy, uncommitted changes, and the user removed from the
    reviewer list.
-5. For a new PR, an empty line, then `Title: <title>`, then the full
-   description. The user reads the description before it posts.
-6. An empty line, then the approval question: `Approve?`.
+2. The approval question: `Approve?`.
 
-A new PR with picked reviewers:
+A new PR with picked reviewers and a warning:
 
-```text
-PR: Fsi FACS-1223 → main (new, published)
-Raymond Wu (US): free, 1 review, 2 tickets this sprint. First: US morning.
-Diellza Kosumi (Kosovo): free, 0 reviews, 3 tickets this sprint.
-FACS-1223  In Development → PR Code Review
-FACS-1223  assignee: you → Raymond Wu
-Warning: 3 uncommitted files stay out of the PR.
+```markdown
+| What | From | To |
+|---|---|---|
+| PR | — | FACS-1300 → main (new, published) |
+| Reviewers | — | Raymond Wu (first), Ben Pula |
+| Jira status | In Development | PR Code Review |
+| Jira assignee | you | Raymond Wu |
 
-Title: FACS-1223: [CAPI] Give code mappings their own module
-<full PR description>
-
+⚠ No changelog PDF on the ticket or the PR.
 Approve?
 ```
 
