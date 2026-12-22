@@ -84,5 +84,5 @@ first-parent difference. For an initial commit, compare against an empty tree.
 
 There is no diff and no commit isolation. Use the current working tree unless the user
 names another version. For `system`, locate the system's files first. The three questions
-describe the code as it is today (see `SKILL.md`), and the flow diagram marks no step as
-new or changed.
+describe the code as it is today (see `SKILL.md`). The page still has a map, and neither
+the map nor the flow diagram marks any part as new or changed.

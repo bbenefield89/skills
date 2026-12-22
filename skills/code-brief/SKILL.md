@@ -1,6 +1,6 @@
 ---
 name: code-brief
-description: Builds a short visual brief of a code change that answers Explain (what it does and why it was built this way), Debug (where to look first when it breaks), and Secure (the sensitive areas it touches), ends it with a three-question self-check quiz, and publishes it as an artifact. Use when the user asks for a code brief, says "brief me on this change" or "help me understand this PR", or wants to understand a branch, pull request, commit, uncommitted work, file, or system well enough to explain, debug, and secure it without asking an AI.
+description: Builds a short visual brief of a code change that maps how its parts interact, answers Explain (what it does and why it was built this way), Debug (where to look first when it breaks), and Secure (the sensitive areas it touches), ends it with a three-question self-check quiz, and publishes it as an artifact. Use when the user asks for a code brief, says "brief me on this change" or "help me understand this PR", or wants to understand a branch, pull request, commit, uncommitted work, file, or system well enough to explain, debug, and secure it without asking an AI.
 argument-hint: "Optional: changes | staged | unstaged | head | branch [base] | file <path> | system <name>"
 ---
 
@@ -14,10 +14,11 @@ without asking an AI:
 3. **Secure:** What sensitive areas does it touch, such as auth, input handling, logging,
    secrets, or personal data?
 
-The page answers each question, then ends with a quiz, because answering a question
-yourself builds understanding better than reading an answer. For `file` and `system`
-there is no change: Explain covers what the code does today and why, Debug covers where
-it fails, and Secure covers the sensitive areas it touches.
+The page opens with a map of how the parts interact, answers each question, then ends with
+a quiz, because answering a question yourself builds understanding better than reading an
+answer. For `file` and `system` there is no change: the map highlights nothing, Explain
+covers what the code does today and why, Debug covers where it fails, and Secure covers
+the sensitive areas it touches.
 
 ## Boundaries
 
@@ -38,9 +39,10 @@ sentence and stop.
 
 ### 2. Read the change
 
-Read the diff, then enough surrounding code to trace the request or data path through the
-changed code and to find where it can fail: callers, called services, config, logging,
-and error handling.
+Read the diff, then enough surrounding code to draw the map and to find where the change
+can fail. Trace the path from what calls the entry point, through each layer, down to the
+changed code and on to the final output. Note the callers, called services, config,
+logging, and error handling along the way.
 
 Look for the ticket in the branch name, the commit messages, the pull request, and the
 conversation: a key such as `PROJ-123`, or a GitHub issue such as `#123`. When you can
@@ -53,15 +55,35 @@ Title the page with the ticket key and title when you found them. Otherwise, nam
 change in a few plain words. Build these parts, in this order:
 
 1. **Summary.** Two or three sentences: what the change does, and the problem it solves.
-2. **Explain.** A flow diagram of the request or data path through the changed code, with
-   the new and changed steps marked. Under it, a table of the main changes, with the
-   columns Change, Where, and Why.
-3. **Debug.** A table of the most likely failure points, with the columns Failure point,
+2. **Map.** A top-to-bottom map of how the parts interact, at a high level, so the reader
+   sees where the change sits in the whole path. It reads as a call hierarchy: the
+   caller, the entry point, and each layer below it, down to the changed code and the
+   final output. Choose the layout that fits the code. A small change gets a small map.
+   A good map shows:
+   - each box with a real function, class, or component name, and one short plain line
+     on what it does
+   - each arrow with a short verb label, such as "sends", "queues", or "starts"
+   - sibling steps side by side in the order they run, numbered, with steps that run at
+     the same time stacked in one column
+   - the step that holds the change expanded into a larger box, with its internal
+     functions in order, down to its output
+   - only the new and changed parts highlighted, each labelled "New" or "Changed", and a
+     changed test file joined to the code it tests by a dashed line
+   - a heavier line for each input that meets in the new code, labelled with the data it
+     carries
+   - one sentence above the map on how to read it, and a caption below that names what
+     the drawing leaves out, such as documentation files
+3. **Explain.** A flow diagram that zooms in on the data that moves through the changed
+   code, with the new and changed steps marked. The map shows which parts call each
+   other, and this diagram shows what the changed code does with the data, so the page
+   keeps both. Under it, a table of the main changes, with the columns Change, Where, and
+   Why.
+4. **Debug.** A table of the most likely failure points, with the columns Failure point,
    Symptom, Where to look (a file, log, metric, or dependency), and First check.
-4. **Secure.** A table of each sensitive area the change touches, with the columns Area,
+5. **Secure.** A table of each sensitive area the change touches, with the columns Area,
    What is touched, Risk, and How the code handles it. When nothing sensitive is touched,
    write one line that says so and names the areas you checked.
-5. **Quiz.** Exactly three open-ended questions, one each for Explain, Debug, and Secure.
+6. **Quiz.** Exactly three open-ended questions, one each for Explain, Debug, and Secure.
    Each question asks one thing, so the reader knows what a full answer is. Put each
    answer in its own closed `<details>` element, so the reader tries first. Each answer is
    one to three sentences and points to the code.
@@ -71,9 +93,9 @@ Follow these rules on every part:
 - Aim for a reading time of 3–5 minutes, not counting the quiz. Keep only what helps
   answer Explain, Debug, or Secure. The reader wants the shortest path to understanding,
   not completeness.
-- Show before telling: a diagram for the flow, tables for lists of facts, and one or two
-  sentences of text only where text is clearer. A picture or a table reads faster than
-  prose.
+- Show before telling: diagrams for the map and the flow, tables for lists of facts, and
+  one or two sentences of text only where text is clearer. A picture or a table reads
+  faster than prose.
 - Tie each concrete claim to the code with `path:line` or a function name, so the reader
   can check it.
 - Mark what the code does not show as **Unknown** on the page, and say what would settle
@@ -81,10 +103,16 @@ Follow these rules on every part:
 - Describe each sensitive value by its role, for example "the client secret from the key
   vault". Keep secrets, tokens, connection strings, real personal data, and real
   identifiers off the page, because the page is hosted outside the repository.
-- Draw the diagram as inline SVG, so the page needs no diagram library and the HTML file
-  fallback stays self-contained.
+- Draw the map and the flow diagram as inline SVG, so the page needs no diagram library
+  and the HTML file fallback stays self-contained.
+- Size each box to fit its longest name, because a long function name overflows a box
+  sized for short ones.
+- Call marked parts "highlighted" or use their label, and name no colour in the text,
+  because the light and dark themes use different accent colours.
+- Put each diagram in its own container that scrolls sideways, so a wide diagram fits a
+  phone while the page itself never scrolls sideways.
 
-Done when all five parts are on the page and a last pass finds no secret or real
+Done when all six parts are on the page and a last pass finds no secret or real
 identifier on it.
 
 ### 4. Publish the page
