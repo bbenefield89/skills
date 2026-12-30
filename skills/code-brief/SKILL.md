@@ -103,22 +103,30 @@ Follow these rules on every part:
 - Describe each sensitive value by its role, for example "the client secret from the key
   vault". Keep secrets, tokens, connection strings, real personal data, and real
   identifiers off the page, because the page is hosted outside the repository.
+- Copy [the theme](references/theme.css) unchanged into the page's `<style>`, and take
+  every colour and font from its variables and classes. It is the dark theme of the Claude
+  Code desktop app, and the user wants every brief to look like that app. The page is dark
+  for every viewer, so it has no light version. Add CSS for layout only.
+- Use the accent for links and for the new and changed parts of a diagram. Use the danger,
+  warning, and success colours only for that meaning. Everything else stays gray.
 - Draw the map and the flow diagram as inline SVG, so the page needs no diagram library
   and the HTML file fallback stays self-contained.
 - Size each box to fit its longest name, because a long function name overflows a box
   sized for short ones.
-- Call marked parts "highlighted" or use their label, and name no colour in the text,
-  because the light and dark themes use different accent colours.
+- Call marked parts "highlighted" or use their label, and name no colour in the text, so
+  the text is clear to a reader who cannot tell the colours apart.
 - Put each diagram in its own container that scrolls sideways, so a wide diagram fits a
   phone while the page itself never scrolls sideways.
 
-Done when all six parts are on the page and a last pass finds no secret or real
-identifier on it.
+Done when all six parts are on the page, every colour on it comes from the theme, and a
+last pass finds no secret or real identifier on it.
 
 ### 4. Publish the page
 
 If an Artifact tool is available, publish the page with it, and follow that tool's own
-design and publishing guidance. Otherwise, for example in Codex, write the page as one
+design and publishing guidance, except on colours, fonts, and light mode. There, the
+theme from step 3 wins, because that guidance asks for a new palette on each page. Use no
+other design system. Otherwise, for example in Codex, write the page as one
 self-contained HTML file in the OS temp directory (`$env:TEMP` on Windows, `$TMPDIR` or
 `/tmp` elsewhere), named `code-brief-<label>-<short-sha>.html`. Use the branch name, the
 keyword, or a slug of the path for the label. Done when you have the artifact link or the
