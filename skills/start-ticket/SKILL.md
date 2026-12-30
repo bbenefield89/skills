@@ -69,18 +69,38 @@ For a key that matches `[A-Z][A-Z0-9]+-\d+`, find the tracker contract with [the
    - **Jira.** Read the transitions that the issue offers now with the Jira/Atlassian MCP tools or connector. Select the transition whose target status is in the "In Progress" category. When more than one qualifies, prefer the one named like "In Progress" or "Start Progress". When none qualifies, or the choice is still unclear, do not transition: report "not moved: <reason>" and list the available transitions. Never hard-code a status ID or a transition ID.
    - **GitHub.** Set the Status field of the issue's GitHub Projects item, as [the GitHub Projects reference](references/github-projects.md) states.
    - **A failure.** When the tool is not available, not authenticated, or the write fails, keep the git result and the summary, and report "not moved: <error>". Never stop the skill because of this step.
-8. **Explain the ticket.** Write a short summary only. Do not invoke or turn on the `tldr` skill: it is a persistent mode, and this skill needs one short summary.
+8. **Explain the ticket.** Write a short summary only, in the format of the [Output](#output) section. Do not invoke or turn on the `tldr` skill: it is a persistent mode, and this skill needs one short summary.
 
 ## Output
 
-```markdown
-**Branch:** `<branch>` (<case from step 5>) · default branch `<default>` at `<short sha>`
-**Status:** <from> → <to>, or not moved: <reason>
+When the steps are complete, reply with this format:
 
-**[<KEY or #N>: <title>](<url>)**
-- <what is asked>
-- <why>
-- <done or acceptance criteria>
+```markdown
+[<KEY or #N>: <short title>](<url>)
+
+- **Problem:** <what is wrong or missing now, and its effect>
+- **Work:** <what the ticket asks for>
+- **Size:** <Small, Medium, or Large>, <the reason: the parts that change>
+- **Catch:** <the unknown, dependency, risk, or deadline that matters most>
+
+**Branch:** `<branch>` (<case from step 5>) · default branch `<default>` at `<short sha>`
+
+**Status:** <from> → <to>, or not moved: <reason>
 ```
 
-Use no more than five bullets. Give the same output for a new branch and for an existing branch, except for the status line. Stop after the summary.
+Example of the ticket part:
+
+```markdown
+[SHOP-42: Keep the cart after sign-in](https://<site>/browse/SHOP-42)
+
+- **Problem:** When a guest signs in, the cart becomes empty. The guest must add each item again.
+- **Work:** Merge the guest cart into the account cart at sign-in, and add the quantities of items that are in both.
+- **Size:** Small. It is mostly one service (`CartService`) and unit tests.
+- **Catch:** The ticket does not say what to do when an item is out of stock.
+```
+
+- Link the full first line to the ticket. Shorten a long ticket title to a few plain words.
+- Write one or two short sentences for each point. Use plain words, and name a code symbol only when it helps the user find the work.
+- Get each point from the ticket. The size is your estimate from the ticket text: do not search the code for it. When the ticket has too little detail for a size, write "Unclear" and the reason.
+- Omit **Catch** when the ticket has none. Do not invent one.
+- Give the same output for a new branch and for an existing branch, except for the status line. Stop after the status line.
