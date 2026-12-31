@@ -84,7 +84,7 @@ summary { cursor: pointer; color: var(--text-2); }
 .tag.warning { background: var(--warning-bg); color: var(--warning); }
 .tag.success { background: var(--success-bg); color: var(--success); }
 
-/* Diagrams: .box, .box.hot (new or changed), .group, .edge, .edge.input, .edge.test */
+/* Diagrams: .box, .group, .edge; add .hot to a new or changed .box, .edge, or marker path */
 svg { display: block; margin: 0 auto; }
 svg text { fill: var(--text); font: 400 14px var(--sans); }
 svg text.name { font: 13px var(--mono); }
@@ -94,6 +94,17 @@ svg .box { fill: var(--raised); stroke: var(--line-strong); }
 svg .box.hot { fill: var(--accent-bg); stroke: var(--accent); }
 svg .group { fill: var(--neutral); stroke: var(--line-strong); }
 svg .edge { fill: none; stroke: var(--connector); stroke-width: 1.5; }
-svg .edge.input { stroke-width: 3; }
-svg .edge.test { stroke-dasharray: 5 4; }
+svg .edge.hot { stroke: var(--accent); }
 svg marker path { fill: var(--connector); }
+svg marker path.hot { fill: var(--accent); }
+
+/* Sequence diagrams: .lifeline, .activation, .frame with its .frame-tab, .edge.return with a
+   marker path.open, and .halo on text that crosses a line */
+svg tspan.mark { fill: var(--accent); font-weight: 500; }
+svg .halo { paint-order: stroke; stroke: var(--card); stroke-width: 5px; stroke-linejoin: round; }
+svg .lifeline { fill: none; stroke: var(--line-strong); stroke-dasharray: 4 4; }
+svg .activation, svg .frame-tab { fill: var(--raised); stroke: var(--connector); }
+svg .frame { fill: none; stroke: var(--connector); }
+svg .edge.return { stroke-dasharray: 5 4; }
+svg marker path.open { fill: none; stroke: var(--connector); stroke-width: 1.5; }
+svg marker path.open.hot { stroke: var(--accent); }
